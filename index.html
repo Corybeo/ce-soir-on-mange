@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ce soir on mange</title>
-<meta name="claude:search" content="Maquette cliquable d'une appli de repas en famille, en français. Elle propose le repas du soir et les prochains jours, en continu. On retire un jour si on mange dehors, on simplifie si peu de monde mange. La liste de courses débloque les repas quand on coche, et réutilise les mêmes ingrédients. Chacun note ses goûts et ajoute des envies. Un carnet de recettes permet de créer un plat ou d'en modifier un : ingrédients, quantités, étapes, allergènes. Style verre sombre, une couleur par personne, anneau de progression, assiettes dessinées. Liste de courses, meal planner.">
+<meta name="claude:search" content="Maquette cliquable d'une appli de repas en famille, en français. Elle propose le repas du soir et les prochains jours, en continu. On retire un jour si on mange dehors, on simplifie si peu de monde mange. La liste de courses débloque les repas quand on coche, et réutilise les mêmes ingrédients. Chacun note ses goûts et ajoute des envies. Un carnet de recettes permet de créer un plat ou d'en modifier un : ingrédients, quantités, étapes. Style verre sombre, une couleur par personne, anneau de progression, assiettes dessinées. Liste de courses, meal planner.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0A0B10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ce soir"><meta name="robots" content="noindex">
 <style>
 :root{color-scheme:dark;--bg:#0A0B10;--ink:#F4F3EE;--soft:#C9CCD4;--line:rgb(255 255 255/.16);--card:rgb(255 255 255/.09);--g:rgb(255 255 255/.07);--edge:inset 0 1px 0 rgb(255 255 255/.32),inset 0 0 0 1px rgb(255 255 255/.1);--float:rgb(26 28 37/.62);--sheet:rgb(24 26 34/.86);--red:#FFCF1F;--rgb:255 207 31;--on:#17130A;--rim:var(--red);--off:rgb(255 255 255/.4);--warn:#FF9C94;--r:24px;--cond:'Avenir Next Condensed','Roboto Condensed','Arial Narrow',system-ui,sans-serif}
@@ -78,7 +78,7 @@ textarea{font:400 16px/1.5 system-ui,-apple-system,sans-serif;width:100%;backgro
 </style></head><body>
 <header><div class="in"><b>Ce soir on mange</b><label for="me"><span>Je suis</span> <select id="me"></select></label></div></header>
 <div id="app"></div>
-<footer class="in"><p>Version de test. Tout reste sur ce téléphone, rien n'est partagé. En cas d'allergie, vérifiez toujours les ingrédients.</p><button id="reset" style="margin-top:12px">Recommencer à zéro</button></footer>
+<footer class="in"><p>Version de test. Tout reste sur ce téléphone, rien n'est partagé.</p><button id="reset" style="margin-top:12px">Recommencer à zéro</button></footer>
 <nav aria-label="Écrans"><div><a href="#soir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3"/></svg>Ce soir</a><a href="#courses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.500 12h-11zM9 8a3 3 0 0 1 6 0"/></svg>Courses</a><a href="#recettes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Recettes</a><a href="#envies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z"/></svg>Envies</a><a href="#gouts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>Goûts</a></div></nav>
 <dialog id="dlg" aria-labelledby="dt"><form id="add"><div id="pv"></div>
 <div class="row" id="mode"><button type="button" data-a="mode" data-v="0">Associer</button><button type="button" data-a="mode" data-v="1">Chercher un plat</button></div>
@@ -98,103 +98,217 @@ el('p','steak','Steak',{t:'v'});el('p','poulet','Poulet',{t:'v'});el('p','dinde'
 el('s','tomate','Sauce tomate');el('s','haricots','Haricots verts');el('s','carottes','Carottes');el('s','courgettes','Courgettes');el('s','champis','Champignons');el('s','epinards','Épinards');
 const G=[['b','Avec quoi ?'],['p','Viande, poisson, œufs ou légumes secs'],['s','Légume ou sauce']];
 const AC={A:'Arachides',C:'Crustacés',N:'Fruits à coque',G:'Gluten',L:'Lait',O:'Œufs',P:'Poisson'};
-const LIB=`Aubergines à la parmesane|g|L|L|aub sauce mozza
-Blanquette de veau|v|LG|L|veau carotte champ creme riz
-Bœuf bourguignon sans alcool|v|G|L|boeuf carotte champ pdt
-Bœuf aux oignons et riz|v|||boeufe riz
-Boulettes de bœuf à la tomate|v|O||hache oeufs sauce riz
-Bricks au thon|p|GOP||brick thon oeufs salade
-Brochettes de poulet|v|||poulet poivron courgette riz
-Burger maison|v|GL||buns hache fromage salade tomate
-Cabillaud au citron|p|P||cabillaud citron pdt haricot
-Chakchouka|g|O||oeufs tomate poivron
-Chili con carne|v||L|hache rouges sauce riz
-Chili végétarien|g|||rouges sauce poivron riz
-Chorba|v|G|L|agneau pois sauce vermi
-Colombo de poulet|v||L|poulet pdt courgette riz
-Coq au vin sans alcool|v|G|L|poulet carotte champ pdt
-Couscous au poulet|v|G|L|poulet semoule pois carotte courgette
-Couscous aux légumes|g|G|L|semoule pois carotte courgette
-Crêpes salées au fromage|g|GLO||lait oeufs fromage salade
-Croquettes de poisson|p|GOP||cabillaud pdt oeufs salade
-Curry de crevettes|p|C||crevettes coco riz
-Curry de légumes|g|||coco carotte courgette riz
-Curry de pois chiches|g|||pois coco tomate riz
-Curry de poulet|v|L||poulet creme riz
-Dahl de lentilles|g|||corail coco riz
-Daube de bœuf sans alcool|v|G|L|boeuf carotte olives pates
-Émincé de dinde aux champignons|v|L||dinde champ creme riz
-Falafels et crudités|g|G||pois salade tomate pain
-Fajitas au poulet|v|G||poulet poivron tortilla salade
-Feuilleté au saumon|p|GLP||feuil saumon epinard creme
-Fish and chips|p|GP||cabillaud frites citron
-Galettes de sarrasin œuf fromage|g|LO||galette oeufs fromage salade
-Gnocchis à la sauce tomate|g|G||gnocchi sauce fromage
-Gratin dauphinois|g|L|L|pdt creme fromage salade
-Gratin de chou-fleur|g|GL||chou lait fromage
-Gratin de courgettes|g|L||courgette creme fromage
-Gratin de pâtes|g|GL||pates creme fromage
-Hachis parmentier au bœuf|v|L|L|hache pdt lait fromage
-Harira|v|G|L|agneau pois lentilles sauce
-Houmous et légumes grillés|g|||pois citron courgette poivron pain
-Lasagnes à la bolognaise|v|GL|L|lasagne hache sauce lait fromage
-Lasagnes aux épinards|g|GL|L|lasagne epinard lait fromage
-Lentilles aux carottes|g|||lentilles carotte
-Merguez grillées et semoule|v|G||merguez semoule poivron courgette
-Moussaka|v|GL|L|aub hache sauce lait fromage
-Moules frites|p|C||moules frites
-Navarin d'agneau|v|G|L|agneau carotte pdt haricot
-Nouilles sautées aux légumes|g|G||nouilles carotte poivron
-Œufs cocotte|g|LO||oeufs creme epinard
-Omelette aux champignons|g|O||oeufs champ salade
-Pad thaï au poulet|v|AOP||nouilles poulet oeufs cacah
-Paella aux fruits de mer|p|CP|L|riz crevettes moules poivron
-Pain de viande au bœuf|v|GO|L|hache oeufs sauce haricot
-Papillote de saumon|p|P||saumon courgette citron riz
-Pâtes au pesto|g|GLN||pates pesto
-Pâtes au thon|p|GP||pates thon sauce
-Pâtes aux champignons|g|G||pates champ
-Pâtes bolognaise|v|G||pates hache sauce
-Pissaladière aux oignons|p|GP||pizza anchois olives
-Pizza aux légumes|g|GL||pizza sauce mozza poivron courgette
-Pizza margherita|g|GL||pizza sauce mozza
-Poêlée de légumes et œuf|g|O||oeufs courgette carotte pdt
-Poivrons farcis au bœuf|v||L|poivron hache riz sauce
-Pot-au-feu|v||L|boeuf carotte poireau pdt
-Poulet au citron|v|||poulet citron riz haricot
-Poulet basquaise|v||L|poulet poivron tomate riz
-Poulet rôti|v||L|pouletr pdt haricot
-Poulet yassa|v||L|poulet citron riz
-Quiche aux poireaux|g|GLO||brisee poireau oeufs creme
-Quiche saumon épinards|p|GLOP||brisee saumon epinard oeufs creme
-Ratatouille|g||L|aub courgette poivron tomate riz
-Riz cantonais à la dinde|v|O||riz dinde oeufs petits
-Riz sauté aux légumes|g|||riz carotte courgette petits
-Risotto aux champignons sans alcool|g|L||riz champ fromage
-Rougail de poisson|p|P||cabillaud tomate riz
-Salade César au poulet|v|GLO||salade poulet fromage pain
-Salade de lentilles|g|||lentilles tomate carotte
-Salade de pâtes|g|G||pates tomate olives
-Salade grecque|g|L||tomate concombre feta olives
-Salade niçoise|p|OP||salade thon oeufs haricot tomate
-Saumon au four|p|P||saumon pdt haricot
-Soupe à l'oignon|g|GL||pain fromage
-Soupe de légumes|g|||carotte poireau pdt
-Soupe de lentilles corail|g|||corail carotte
-Soupe de potiron|g|||potiron pdt
-Spaghetti à la bolognaise|v|G||pates hache sauce
-Steak haché et haricots verts|v|||hache haricot
-Tacos au bœuf|v|G||tortilla hache rouges salade tomate
-Tajine d'agneau aux pruneaux|v||L|agneau pruneaux semoule
-Tajine de légumes|g||L|carotte courgette pois semoule
-Tajine de poulet aux olives|v||L|poulet olives citron pdt
-Tarte à la tomate|g|G||brisee tomate
-Tartines gratinées|g|GL||pain fromage tomate
-Tian de légumes|g||L|courgette aub tomate riz
-Tortilla de pommes de terre|g|O||pdt oeufs salade
-Truite aux amandes|p|NP||truite amandes haricot
-Velouté de courgettes|g|||courgette pdt
-Wok de poulet aux légumes|v|||poulet carotte poivron riz`.split('\n').map(l=>{const[txt,t,a,L,g]=l.split('|');return{txt,t,alg:[...a].map(c=>AC[c]),long:!!L,ing:g.split(' ')}});
+const LIB=`Aubergines à la parmesane|g|L|aub sauce mozza
+Blanquette de veau|v|L|veau carotte champ creme riz
+Bœuf bourguignon sans alcool|v|L|boeuf carotte champ pdt
+Bœuf aux oignons et riz|v||boeufe riz
+Boulettes de bœuf à la tomate|v||hache oeufs sauce riz
+Bricks au thon|p||brick thon oeufs salade
+Brochettes de poulet|v||poulet poivron courgette riz
+Burger maison|v||buns hache fromage salade tomate
+Cabillaud au citron|p||cabillaud citron pdt haricot
+Chakchouka|g||oeufs tomate poivron
+Chili con carne|v|L|hache rouges sauce riz
+Chili végétarien|g||rouges sauce poivron riz
+Chorba|v|L|agneau pois sauce vermi
+Colombo de poulet|v|L|poulet pdt courgette riz
+Coq au vin sans alcool|v|L|poulet carotte champ pdt
+Couscous au poulet|v|L|poulet semoule pois carotte courgette
+Couscous aux légumes|g|L|semoule pois carotte courgette
+Crêpes salées au fromage|g||lait oeufs fromage salade
+Croquettes de poisson|p||cabillaud pdt oeufs salade
+Curry de crevettes|p||crevettes coco riz
+Curry de légumes|g||coco carotte courgette riz
+Curry de pois chiches|g||pois coco tomate riz
+Curry de poulet|v||poulet creme riz
+Dahl de lentilles|g||corail coco riz
+Daube de bœuf sans alcool|v|L|boeuf carotte olives pates
+Émincé de dinde aux champignons|v||dinde champ creme riz
+Falafels et crudités|g||pois salade tomate pain
+Fajitas au poulet|v||poulet poivron tortilla salade
+Feuilleté au saumon|p||feuil saumon epinard creme
+Fish and chips|p||cabillaud frites citron
+Galettes de sarrasin œuf fromage|g||galette oeufs fromage salade
+Gnocchis à la sauce tomate|g||gnocchi sauce fromage
+Gratin dauphinois|g|L|pdt creme fromage salade
+Gratin de chou-fleur|g||chou lait fromage
+Gratin de courgettes|g||courgette creme fromage
+Gratin de pâtes|g||pates creme fromage
+Hachis parmentier au bœuf|v|L|hache pdt lait fromage
+Harira|v|L|agneau pois lentilles sauce
+Houmous et légumes grillés|g||pois citron courgette poivron pain
+Lasagnes à la bolognaise|v|L|lasagne hache sauce lait fromage
+Lasagnes aux épinards|g|L|lasagne epinard lait fromage
+Lentilles aux carottes|g||lentilles carotte
+Merguez grillées et semoule|v||merguez semoule poivron courgette
+Moussaka|v|L|aub hache sauce lait fromage
+Moules frites|p||moules frites
+Navarin d'agneau|v|L|agneau carotte pdt haricot
+Nouilles sautées aux légumes|g||nouilles carotte poivron
+Œufs cocotte|g||oeufs creme epinard
+Omelette aux champignons|g||oeufs champ salade
+Pad thaï au poulet|v||nouilles poulet oeufs cacah
+Paella aux fruits de mer|p|L|riz crevettes moules poivron
+Pain de viande au bœuf|v|L|hache oeufs sauce haricot
+Papillote de saumon|p||saumon courgette citron riz
+Pâtes au pesto|g||pates pesto
+Pâtes au thon|p||pates thon sauce
+Pâtes aux champignons|g||pates champ
+Pâtes bolognaise|v||pates hache sauce
+Pissaladière aux oignons|p||pizza anchois olives
+Pizza aux légumes|g||pizza sauce mozza poivron courgette
+Pizza margherita|g||pizza sauce mozza
+Poêlée de légumes et œuf|g||oeufs courgette carotte pdt
+Poivrons farcis au bœuf|v|L|poivron hache riz sauce
+Pot-au-feu|v|L|boeuf carotte poireau pdt
+Poulet au citron|v||poulet citron riz haricot
+Poulet basquaise|v|L|poulet poivron tomate riz
+Poulet rôti|v|L|pouletr pdt haricot
+Poulet yassa|v|L|poulet citron riz
+Quiche aux poireaux|g||brisee poireau oeufs creme
+Quiche saumon épinards|p||brisee saumon epinard oeufs creme
+Ratatouille|g|L|aub courgette poivron tomate riz
+Riz cantonais à la dinde|v||riz dinde oeufs petits
+Riz sauté aux légumes|g||riz carotte courgette petits
+Risotto aux champignons sans alcool|g||riz champ fromage
+Rougail de poisson|p||cabillaud tomate riz
+Salade César au poulet|v||salade poulet fromage pain
+Salade de lentilles|g||lentilles tomate carotte
+Salade de pâtes|g||pates tomate olives
+Salade grecque|g||tomate concombre feta olives
+Salade niçoise|p||salade thon oeufs haricot tomate
+Saumon au four|p||saumon pdt haricot
+Soupe à l'oignon|g||pain fromage
+Soupe de légumes|g||carotte poireau pdt
+Soupe de lentilles corail|g||corail carotte
+Soupe de potiron|g||potiron pdt
+Spaghetti à la bolognaise|v||pates hache sauce
+Steak haché et haricots verts|v||hache haricot
+Tacos au bœuf|v||tortilla hache rouges salade tomate
+Tajine d'agneau aux pruneaux|v|L|agneau pruneaux semoule
+Tajine de légumes|g|L|carotte courgette pois semoule
+Tajine de poulet aux olives|v|L|poulet olives citron pdt
+Tarte à la tomate|g||brisee tomate
+Tartines gratinées|g||pain fromage tomate
+Tian de légumes|g|L|courgette aub tomate riz
+Tortilla de pommes de terre|g||pdt oeufs salade
+Truite aux amandes|p||truite amandes haricot
+Velouté de courgettes|g||courgette pdt
+Wok de poulet aux légumes|v||poulet carotte poivron riz
+Pâtes et steak haché|v||pates hache|pates steak
+Coquillettes à la dinde fumée|v||pates dindef fromage|pates dinde
+Pâtes carbonara à la dinde|v||pates dindef creme oeufs|pates dinde
+Pâtes au saumon et à la crème|p||pates saumon creme|pates saumon
+Pâtes au poulet et à la crème|v||pates poulet creme|pates poulet
+Pâtes aux courgettes|g||pates courgette fromage|pates courgettes
+Pâtes aux brocolis|g||pates brocoli fromage
+Pâtes aux crevettes|p||pates crevettes tomate|pates crevettes
+Pâtes aux trois fromages|g||pates fromage creme chevre
+Pâtes aux boulettes de bœuf|v||pates hache sauce
+Pâtes aux épinards et au chèvre|g||pates epinard chevre|pates epinards
+Gratin de pâtes au thon|p||pates thon creme fromage
+Raviolis à la sauce tomate|g||ravioli sauce fromage|pates tomate
+Raviolis à la crème et aux champignons|g||ravioli creme champ|pates champis
+Gnocchis à la crème et aux champignons|g||gnocchi creme champ
+Lasagnes au saumon|p|L|lasagne saumon epinard lait fromage
+Riz au thon et à la tomate|p||riz thon sauce mais|riz tomate
+Riz au poulet et aux brocolis|v||riz poulet brocoli|riz poulet
+Riz aux crevettes et courgettes|p||riz crevettes courgette|riz crevettes courgettes
+Riz au bœuf haché et aux carottes|v||riz hache carotte|riz steak carottes
+Riz cantonais aux crevettes|p||riz crevettes oeufs petits|riz crevettes
+Risotto au poulet et aux champignons|v||riz poulet champ fromage
+Risotto aux courgettes|g||riz courgette fromage
+Purée et saucisses de volaille|v||pdt saucv|puree dinde
+Purée et poisson pané|p||pdt panes|puree cabillaud
+Purée et boulettes de bœuf|v||pdt hache oeufs|puree steak
+Purée de carottes et steak haché|v||pdt carotte hache|puree steak carottes
+Cordon bleu et purée|v||cordon pdt|puree dinde
+Cordon bleu et haricots verts|v||cordon haricot pdt|pdt dinde haricots
+Cordon bleu et pâtes|v||cordon pates|pates dinde
+Nuggets de poulet et frites|v||nugget frites|frites poulet
+Nuggets de poulet et riz|v||nugget riz haricot|riz poulet haricots
+Poisson pané, riz et épinards|p||panes riz epinard creme|riz cabillaud epinards
+Poulet frites|v||poulet frites salade|frites poulet
+Cuisses de poulet et pommes de terre|v||poulet pdt|pdt poulet
+Poulet à la moutarde et riz|v||poulet creme riz|riz poulet
+Poulet au miel et aux carottes|v||poulet carotte riz|riz poulet carottes
+Poulet pané et pâtes|v||poulet oeufs pates|pates poulet
+Poulet aux petits pois et carottes|v||poulet petits carotte pdt|pdt poulet carottes
+Poulet tikka et riz|v||poulet yaourt riz|riz poulet
+Escalope de dinde à la crème et riz|v||dinde creme riz|riz dinde
+Escalope de dinde et haricots verts|v||dinde haricot pdt|pdt dinde haricots
+Bœuf sauté aux carottes|v||boeufe carotte riz|riz boeuf carottes
+Bœuf sauté aux brocolis|v||boeufe brocoli riz|riz boeuf
+Steak haché et petits pois|v||hache petits pdt|pdt steak
+Steak haché et riz à la tomate|v||hache riz sauce|riz steak tomate
+Saucisses de volaille et lentilles|v||saucv lentilles carotte|lentilles dinde carottes
+Saucisses de volaille et frites|v||saucv frites salade|frites dinde
+Merguez et frites|v||merguez frites salade|frites steak
+Kefta et semoule|v||hache semoule tomate|semoule steak tomate
+Kebab maison au poulet|v||poulet pain salade tomate yaourt
+Wraps au poulet|v||tortilla poulet salade tomate
+Wraps au thon|p||tortilla thon salade mais
+Hot-dogs à la volaille|v||saucv pain salade
+Sandwich au poulet|v||pain poulet salade tomate
+Sandwich au thon|p||pain thon salade tomate
+Croque-monsieur à la dinde|v||mie dindef fromage salade
+Croques tomate et fromage|g||mie fromage tomate
+Panini tomate mozzarella|g||pain mozza tomate
+Burger au poulet|v||buns poulet salade tomate
+Burger au poisson pané|p||buns panes salade fromage
+Quesadillas au fromage et à la tomate|g||tortilla fromage tomate
+Quesadillas au poulet|v||tortilla poulet fromage poivron
+Tacos au poulet|v||tortilla poulet salade tomate
+Pizza au thon|p||pizza sauce thon mozza
+Pizza au bœuf haché|v||pizza sauce hache mozza
+Pizza au poulet|v||pizza sauce poulet mozza
+Pizza aux trois fromages|g||pizza mozza fromage chevre
+Quiche à la dinde fumée|v||brisee dindef oeufs creme
+Quiche au thon|p||brisee thon oeufs creme tomate
+Quiche aux courgettes|g||brisee courgette oeufs creme
+Feuilletés au chèvre|g||feuil chevre salade
+Cake salé à la dinde et aux olives|v||oeufs lait fromage dindef olives
+Crêpes salées à la dinde|v||lait oeufs dindef fromage
+Omelette au fromage|g||oeufs fromage salade
+Omelette aux courgettes|g||oeufs courgette salade
+Œufs durs et épinards à la crème|g||oeufs epinard creme pdt|pdt oeufs epinards
+Poisson au lait de coco et riz|p||cabillaud coco riz|riz cabillaud
+Saumon, riz et brocolis|p||saumon riz brocoli|riz saumon
+Sardines et pommes de terre|p||sardine pdt salade
+Brandade de poisson|p||cabillaud pdt lait
+Parmentier de poisson|p||cabillaud pdt carotte lait
+Gratin de poisson|p||cabillaud pdt creme fromage
+Gratin de brocolis|g||brocoli creme fromage pdt
+Gratin de pommes de terre au bœuf haché|v||pdt hache creme fromage
+Endives gratinées à la dinde|v||endive dindef lait fromage
+Tomates farcies au bœuf|v|L|tomate hache riz
+Courgettes farcies au bœuf|v|L|courgette hache riz sauce
+Poêlée de pommes de terre et champignons|g||pdt champ oeufs|pdt oeufs champis
+Patates douces rôties et pois chiches|g||patate pois salade yaourt
+Soupe de tomates aux vermicelles|g||tomate vermi
+Soupe de carottes|g||carotte pdt creme
+Soupe de poireaux et pommes de terre|g||poireau pdt creme
+Velouté de brocolis|g||brocoli pdt creme
+Velouté de champignons|g||champ pdt creme
+Salade de riz au thon|p||riz thon tomate mais oeufs
+Salade de pâtes au poulet|v||pates poulet tomate mais
+Salade de pommes de terre|g||pdt oeufs salade
+Salade tomate mozzarella|g||tomate mozza pain
+Salade au chèvre chaud|g||salade chevre pain tomate
+Salade de pois chiches|g||pois tomate concombre feta
+Salade avocat et crevettes|p||avocat crevettes salade pain
+Salade au poulet et au maïs|v||salade poulet mais tomate
+Taboulé|g||semoule tomate concombre citron
+Taboulé au poulet|v||semoule poulet tomate concombre
+Couscous aux merguez|v||semoule merguez pois carotte courgette
+Nouilles sautées au poulet|v||nouilles poulet carotte
+Nouilles sautées au bœuf|v||nouilles boeufe poivron
+Nouilles sautées aux crevettes|p||nouilles crevettes courgette
+Quinoa aux légumes|g||quinoa courgette poivron pois
+Boulgour à la tomate et aux pois chiches|g||boulgour sauce pois
+Blé aux légumes|g||ble courgette tomate
+Raclette à la dinde fumée|v||raclette pdt dindef
+Tartiflette à la dinde fumée|v||pdt reblochon dindef creme`.split('\n').map(l=>{const[txt,t,L,g,a]=l.split('|');return{txt,t,long:!!L,ing:g.split(' '),...(a?{art:{el:a.split(' ')}}:{})}});
 const flat=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').trim();
 const GO={'':{n:'Pas d\'objectif particulier',r:[50,25,25],h:['Deux poings','Un poing','Une paume']},
  perte:{n:'Perte de poids',r:[50,20,30],h:['Deux poings, servis en premier','Un petit poing','Une paume']},
@@ -209,7 +323,11 @@ salade:()=>'<g fill="#3c8a3f"><path d="M50 106q0-50 46-46 10 44-46 46z"/><path d
 curry:()=>'<path d="M48 104q2-48 52-52 6 56-8 96-42-4-44-44z" fill="#fff9ea"/><path d="M60 84l7 4M72 112l8-3M84 74l6 5M62 116l5-6M84 130l6-5M78 94l7 2" stroke="#d9cba4" stroke-width="4" stroke-linecap="round"/><path d="M100 52q50 4 52 50-4 44-60 46 18-46 8-96z" fill="#d97c12"/><g fill="#f7c65a"><circle cx="118" cy="82" r="9"/><circle cx="134" cy="104" r="9"/><circle cx="112" cy="124" r="9"/></g><path d="M112 102q4-14 18-12-2 14-18 12z" fill="#3c8a3f"/>',
 pizza:()=>'<circle cx="100" cy="100" r="58" fill="#c97a2b"/><circle cx="100" cy="99" r="49" fill="#d93a2b"/><circle cx="100" cy="99" r="45" fill="#ffd15c"/><g fill="#c42d1c"><circle cx="82" cy="80" r="10"/><circle cx="122" cy="88" r="10"/><circle cx="92" cy="120" r="10"/></g><path d="M104 74q12-12 20-2-8 10-20 2zM112 114q14-4 16 8-14 4-16-8z" fill="#3c8a3f"/><path d="M100 42v116M50 71l100 58M150 71L50 129" stroke="#a65a1c" stroke-width="2"/>',
 plat:()=>'<path d="M54 112q-4-42 36-46 38 0 40 34 0 32-38 32-34 0-38-20z" fill="#a85318"/><path d="M58 104q0-32 34-34 30 0 32 24-10 22-36 22-26 0-30-12z" fill="#d9822b"/><path d="M122 112l22 16" stroke="#fff4dc" stroke-width="9" stroke-linecap="round"/><path d="M74 86q8-8 18-8" stroke="#f9bf6b" stroke-width="6" stroke-linecap="round" fill="none"/><g fill="#3c8a3f"><circle cx="112" cy="138" r="8"/><circle cx="97" cy="143" r="7"/><circle cx="126" cy="62" r="7"/></g><path d="M134 70l16 18" stroke="#ee7a1a" stroke-width="10" stroke-linecap="round"/>'};
-const kind=n=>{n=n.toLowerCase();return[['oeufs',/omelette|[œo]e?ufs? cocotte|chakchouka|tortilla/],['pizza',/pizza|tarte|quiche|crêpe|galette/],['soupe',/soupe|velout|potage|bouillon|chorba|harira/],['poisson',/poisson|saumon|cabillaud|thon |truite/],['salade',/salade|lentille|crudit/],['curry',/curry|riz|risotto|tajine|couscous|chili/],['pates',/p[âa]tes|spag|tagliat|nouille|macaroni/],['gratin',/gratin|lasagne|parmentier|moussaka/]].find(k=>k[1].test(n))?.[0]||'plat'};
+Object.assign(food,{
+burger:()=>'<path d="M52 122h96q0 22-22 22H74q-22 0-22-22z" fill="#c97a2b"/><path d="M52 122h96q0 14-22 14H74q-22 0-22-14z" fill="#e8a04a"/><rect x="50" y="106" width="100" height="16" rx="8" fill="#6b3520"/><path d="M50 98h100l-14 14-12-8-14 10-14-10-14 8z" fill="#ffc63d"/><path d="M46 96q9-9 18 0t18 0 18 0 18 0 18 0 18 0v5q-9 8-18 0t-18 0-18 0-18 0-18 0-18 0z" fill="#5fa83f"/><path d="M52 90q2-38 48-38t48 38q0 4-6 4H58q-6 0-6-4z" fill="#c97a2b"/><path d="M54 86q4-32 46-32t46 32q0 2-4 2H58q-4 0-4-2z" fill="#eaa650"/><g fill="#fff3d6"><ellipse cx="80" cy="70" rx="5" ry="3"/><ellipse cx="100" cy="63" rx="5" ry="3"/><ellipse cx="121" cy="71" rx="5" ry="3"/><ellipse cx="101" cy="78" rx="5" ry="3"/></g>',
+ragout:()=>'<path d="M40 96h-8q-6 8 0 16h10zM160 96h8q6 8 0 16h-10z" fill="#5d6675"/><circle cx="100" cy="102" r="58" fill="#5d6675"/><circle cx="100" cy="100" r="51" fill="#8a3f1c"/><circle cx="100" cy="100" r="47" fill="#b5602a"/><g fill="#6b2f18"><rect x="70" y="72" width="26" height="22" rx="7"/><rect x="106" y="94" width="27" height="22" rx="7"/><rect x="72" y="112" width="24" height="20" rx="7"/></g><g fill="#ff9a3c"><circle cx="112" cy="76" r="9"/><circle cx="64" cy="104" r="8"/><circle cx="106" cy="130" r="9"/></g><g fill="#f7dc8f"><circle cx="131" cy="82" r="7"/><circle cx="92" cy="103" r="8"/></g><path d="M118 122q4-12 16-10-2 12-16 10zM82 66q-2-10 8-12 4 10-8 12z" fill="#4f9a45"/>',
+wrap:()=>'<path d="M58 62l34-16 40 84-30 20q-10 4-15-6z" fill="#e0b777"/><path d="M62 64l30-13 34 76-24 16q-8 3-11-5z" fill="#f7ddad"/><path d="M52 66q0-20 16-18 6-12 18-4 14-4 12 10l-42 20q-4-2-4-8z" fill="#5fa83f"/><circle cx="70" cy="60" r="8" fill="#d93a2b"/><circle cx="86" cy="54" r="7" fill="#c97a2b"/><path d="M78 88l34-14M86 106l34-14M94 124l30-14" stroke="#d9a860" stroke-width="3" stroke-linecap="round"/>'});
+const kind=n=>{n=flat(n);return[['burger',/burger|sandwich|croques?\b|hot-dog|panini|tartine/],['wrap',/wrap|kebab|fajita|tacos|quesadilla/],['gratin',/gratin|lasagne|parmentier|moussaka|parmesane|tartiflette|brandade|farci|cake|raclette|tian|feuillete/],['oeufs',/omelette|\boeufs?\b(?! fromage)|chakchouka|tortilla/],['soupe',/soupe|velout|potage|bouillon|chorba|harira/],['ragout',/blanquette|bourguignon|coq au|daube|pot-au-feu|navarin|chili|tajine|ragout|ratatouille|mafe|pain de viande|boulettes de boeuf a/],['salade',/salade|lentille|crudit|taboule|houmous|quinoa|boulgour|^ble |patates douces/],['pizza',/pizza|tarte|quiche|crepe|galette|pissaladiere/],['pates',/pates|spag|tagliat|nouille|macaroni|ravioli|gnocchi|pad thai/],['poisson',/poisson|saumon|cabillaud|thon |truite|sardine|fish|moules/],['curry',/curry|riz|risotto|couscous|dahl|colombo|paella|rougail|yassa|wok/]].find(k=>k[1].test(n))?.[0]||'plat'};
 const dots=(n,c,r,x,y,w)=>Array.from({length:n},(_,i)=>`<circle cx="${x+(i%w)*r*1.75+(Math.floor(i/w)%2)*r*.8}" cy="${y+Math.floor(i/w)*r*1.6}" r="${r}" fill="${c[i%c.length]}"/>`).join('');
 const stick=(n,c,w,x,y,l)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*w*1.05} ${y+(i%3)*5}l${i%2?6:-5} ${l}" stroke="${c[i%c.length]}" stroke-width="${w}" stroke-linecap="${w>8?'butt':'round'}"/>`).join('');
 const art={
@@ -329,23 +447,63 @@ sauce|Sauce tomate|e|s
 semoule|Semoule|e|s
 thon|Thon en boîte|e|s
 tortilla|Galettes de blé|e|s
-vermi|Vermicelles|e|s`.split('\n').map(l=>{const[id,n,r,x]=l.split('|');return[id,{id,n,r,x}]}));
+vermi|Vermicelles|e|s
+avocat|Avocats|l|f
+brocoli|Brocolis|l
+endive|Endives|l
+patate|Patates douces|l
+cordon|Cordons bleus de dinde|v|f
+dindef|Dinde fumée|v|f
+nugget|Nuggets de poulet|v
+panes|Poisson pané|v
+saucv|Saucisses de volaille|v|f
+chevre|Fromage de chèvre|f
+raclette|Fromage à raclette|f
+ravioli|Raviolis|f
+reblochon|Reblochon|f
+yaourt|Yaourt nature|f
+ble|Blé|e|s
+boulgour|Boulgour|e|s
+mais|Maïs|e|s
+mie|Pain de mie|e
+quinoa|Quinoa|e|s
+sardine|Sardines en boîte|e|s`.split('\n').map(l=>{const[id,n,r,x]=l.split('|');return[id,{id,n,r,x}]}));
 const ELI={puree:'pdt',riz:'riz',pates:'pates',frites:'frites',semoule:'semoule',pdt:'pdt',steak:'hache',poulet:'poulet',dinde:'dinde',boeuf:'roti',cabillaud:'cabillaud',saumon:'saumon',crevettes:'crevettes',oeufs:'oeufs',lentilles:'lentilles',pois:'pois',tomate:'sauce',haricots:'haricot',carottes:'carotte',courgettes:'courgette',champis:'champ',epinards:'epinard'};
 const COMBO=['riz poulet','puree poulet','puree steak','pates tomate','riz saumon epinards','riz poulet courgettes','semoule pois carottes','pdt boeuf haricots','frites steak','pates champis','riz oeufs courgettes','puree cabillaud carottes','lentilles riz carottes','puree dinde haricots'].map(x=>({el:x.split(' ')}));
 // Repas simples, quand peu de monde mange
-const SIMPLE=[['Pâtes','G','pates'],['Omelette','O','oeufs'],['Riz et œufs','O','riz oeufs'],['Pâtes au fromage','GL','pates fromage'],['Tartines au fromage','GL','pain fromage'],['Riz à la tomate','','riz sauce'],['Pommes de terre au four','','pdt']].map(([txt,a,g])=>({txt,t:'g',alg:[...a].map(c=>AC[c]),long:false,ing:g.split(' '),simple:1}));
+const SIMPLE=`Pâtes|pates
+Omelette|oeufs
+Riz et œufs|riz oeufs|riz oeufs
+Pâtes au fromage|pates fromage
+Tartines au fromage|pain fromage
+Riz à la tomate|riz sauce|riz tomate
+Pommes de terre au four|pdt
+Purée et œuf au plat|pdt oeufs|puree oeufs
+Pâtes à la crème|pates creme
+Coquillettes et œuf au plat|pates oeufs|pates oeufs
+Œufs brouillés et pain|oeufs pain
+Œufs à la coque et pain|oeufs pain
+Croques au fromage|mie fromage
+Quesadillas au fromage|tortilla fromage
+Frites et œuf au plat|frites oeufs|frites oeufs
+Riz au fromage|riz fromage
+Semoule à la tomate|semoule sauce|semoule tomate
+Nouilles sautées à l'œuf|nouilles oeufs
+Raviolis au fromage|ravioli fromage
+Salade thon et tomate|thon salade tomate
+Tartines tomate et mozzarella|pain tomate mozza`.split('\n').map(l=>{const[txt,g,a]=l.split('|');return{txt,t:'g',long:false,ing:g.split(' '),simple:1,...(a?{art:{el:a.split(' ')}}:{})}});
 const MAIN=new Set([...Object.values(ING).filter(i=>i.r==='v').map(i=>i.id),'riz','pates','pdt','semoule','oeufs','lentilles','corail','pois']);
 
 const nm=w=>w.txt||w.el.map((k,i)=>i?E[k].n.toLowerCase():E[k].n).join(' + ');
-const K=n=>flat(n);
+const MEM=new Map(),K=n=>{let k=MEM.get(n);if(k===undefined)MEM.set(n,k=flat(n));return k},BASE=new Map([...SIMPLE,...LIB,...COMBO].map(w=>[K(nm(w)),w]));
 const KEY='menu-simple-1',today=()=>new Date().toDateString();
 const G3={2:'J\'adore',1:'Ça va','-1':'Non merci'};
 const past=d=>{const t=new Date();t.setDate(t.getDate()-d);return t.toDateString()};
 const T=(a,b,c)=>{const o={};[[a,2],[b,1],[c,-1]].forEach(([s,v])=>s.split(';').filter(Boolean).forEach(n=>o[K(n)]=v));return o};
 const seed=()=>({ready:1,cart:[],me:1,seq:9,days:7,cal:{},fam:[
- {id:1,n:'Camille',alg:'',goal:'perte',pub:false,t:T('Papillote de saumon;Chakchouka;Ratatouille;Riz + poulet','Purée + poulet;Couscous au poulet;Pâtes bolognaise;Omelette aux champignons;Dahl de lentilles','Moules frites;Burger maison;Fish and chips')},
- {id:2,n:'Karim',alg:'Crustacés',goal:'masse',pub:true,t:T('Purée + steak;Couscous au poulet;Pâtes bolognaise;Riz + poulet','Chakchouka;Papillote de saumon;Tortilla de pommes de terre;Chili con carne','Soupe de potiron;Gratin de chou-fleur')},
- {id:3,n:'Sofia',alg:'',goal:'',pub:false,t:T('Pizza margherita;Fajitas au poulet;Pâtes + sauce tomate;Purée + poulet','Riz + poulet;Couscous au poulet;Tortilla de pommes de terre;Curry de poulet','Ratatouille;Lentilles aux carottes;Tajine d\'agneau aux pruneaux')}],
+ {id:1,n:'Camille',goal:'perte',pub:false,t:T('Papillote de saumon;Chakchouka;Ratatouille;Riz + poulet','Purée + poulet;Couscous au poulet;Pâtes bolognaise;Omelette aux champignons;Dahl de lentilles','Moules frites;Burger maison;Fish and chips')},
+ {id:2,n:'Karim',goal:'masse',pub:true,t:T('Purée + steak;Couscous au poulet;Pâtes bolognaise;Riz + poulet','Chakchouka;Papillote de saumon;Tortilla de pommes de terre;Chili con carne','Soupe de potiron;Gratin de chou-fleur')},
+ {id:3,n:'Sofia',goal:'',pub:false,t:T('Pizza margherita;Fajitas au poulet;Pâtes + sauce tomate;Purée + poulet','Riz + poulet;Couscous au poulet;Tortilla de pommes de terre;Curry de poulet','Ratatouille;Lentilles aux carottes;Tajine d\'agneau aux pruneaux')}],
  wish:[{n:'Couscous au poulet',who:[2]},{n:'Pizza margherita',who:[3,1]}],
  book:[],ing:{},stock:{},extra:[],meals:[],hist:['Pâtes au pesto','Riz + saumon + épinards','Purée + steak','Soupe de légumes','Poulet rôti','Omelette aux champignons'].map((n,i)=>({n,d:past(i+1)}))});
 let st,pick={},free=0,timer;
@@ -354,19 +512,13 @@ const plate=w=>_plate(w.art||w);
 const cat=()=>{const h=new Set([...st.book.map(w=>K(nm(w))),...(st.hide||[])]);return[...st.book,...COMBO.concat(LIB).filter(w=>!h.has(K(nm(w))))]};
 const own=n=>st.book.find(w=>K(nm(w))===K(n));
 const SAFE=t=>t.replace(/vinaigre (balsamique )?de (vin|cidre)( rouge| blanc)?/gi,'vinaigre').replace(/vinaigre de xérès/gi,'vinaigre'),bad=t=>interdit(SAFE(t));
-// Allergènes reconnus d'après le nom des ingrédients (liste non exhaustive)
-const SEE=[['A',/cacahuet|arachide/],['C',/crevette|crabe|homard|langoust|gambas|moule|ecrevisse/],['N',/amande|noisette|noix(?! de (coco|muscade))|pistache|cajou|pesto|pecan|praline/],['G',/farine|\bpates?\b|\bpains?\b|semoule|gnocchi|nouille|lasagne|\bble\b|boulgour|chapelure|vermicelle|brick|couscous|spaghetti|baguette|seitan|orge\b|galettes? de ble|tortilla/],['L',/lait(?!ue)(?! de (coco|soja|riz|avoine|amande))|creme(?! de (coco|soja|riz|avoine|amande))|beurre(?! de cacah)|fromage|feta|mozza|yaourt|parmesan|gruyere|emmental|comte\b|chevre|pesto|ricotta|mascarpone|cheddar/],['O',/\boeufs?\b|mayonnaise/],['P',/saumon|cabillaud|truite|thon\b|anchois|poisson|sardine|colin|lieu noir|maquereau|dorade|merlu|nuoc|surimi/]];
-const spot=t=>SEE.filter(([,x])=>x.test(K(t))).map(([a])=>AC[a]);
-for(const w of LIB)w.alg=[...new Set([...w.alg,...w.ing.flatMap(i=>spot(ING[i].n))])];
 const parse=n=>{const k=n.toLowerCase().split(' + ').map(x=>Object.values(E).find(e=>e.n.toLowerCase()===x)?.id);return k.length>1&&k.every(Boolean)?k:null};
-const info=n=>{const b=own(n);if(b)return b;const k=parse(n);return k?{el:k}:[...cat(),...SIMPLE].find(x=>K(nm(x))===K(n))||{txt:n,t:'g',alg:[],ing:[]}};
+const info=n=>{const b=own(n);if(b)return b;const k=parse(n);return k?{el:k}:BASE.get(K(n))||{txt:n,t:'g',ing:[]}};
 const ings=w=>w.el?[...new Set(w.el.map(k=>ELI[k]))]:w.ing||[];
 const I=id=>ING[id]||st.ing[id]||{id,n:id,r:'a'};
-const algs=w=>w.txt?w.alg:w.el.map(k=>E[k].alg).filter(Boolean);
 const type=w=>w.txt?w.t:E[w.el.find(k=>E[k].t)]?.t||'g';
 const long=w=>w.txt?!!w.long:w.el.some(k=>E[k].long);
 const me=()=>st.fam.find(f=>f.id===st.me),name=i=>st.fam.find(f=>f.id===i)?.n;
-const danger=w=>st.fam.filter(f=>f.alg&&algs(w).includes(f.alg)).map(f=>f.n);
 const nope=n=>st.fam.filter(f=>f.t[K(n)]===-1).map(f=>f.n);
 const wishers=n=>(st.wish.find(w=>K(w.n)===K(n))?.who||[]).filter(name);
 const fans=n=>st.fam.filter(f=>f.t[K(n)]===2).map(f=>f.n);
@@ -381,7 +533,7 @@ function slots(){
    const who=st.fam.filter(f=>!(c.abs||[]).includes(f.id)),few=who.length<=Math.max(1,Math.floor(st.fam.length/2))&&st.fam.length>1;
    o.push({k,m,w,i,c,who,label:i===0?(m==='midi'?'Ce midi':'Ce soir'):(i===1?'Demain':DJ[w])+' '+m,kind:c.out||!who.length?'out':(c.simple??few)?'simple':'full'})}}
  let last='';let z=0;
- for(const x of o)if(x.kind==='simple'){const ok=SIMPLE.filter(w=>!x.who.some(f=>w.alg.includes(f.alg)));const pin=ok.find(w=>w.txt===x.c.pin);x.n=(pin||ok.filter(w=>w.txt!==last)[z++%Math.max(1,ok.length-1)]||ok[0]).txt;last=x.n}
+ for(const x of o)if(x.kind==='simple'){const ok=SIMPLE,pin=ok.find(w=>w.txt===x.c.pin);x.n=(pin||ok.filter(w=>w.txt!==last)[z++%Math.max(1,ok.length-1)]||ok[0]).txt;last=x.n}
  return o;
 }
 const simples=()=>slots().filter(x=>x.kind==='simple').map(x=>x.n);
@@ -400,11 +552,13 @@ const put=(i,k)=>st.stock[i]=I(i).x==='s'?SEC:(st.stock[i]||0)+k;
 const qty=i=>{const a=uses(i).filter(n=>miss(n).includes(i)).map(n=>info(n).q?.[i]).filter(Boolean);return a.length?' · '+esc(a.join(' + ')):''};
 const list=(a,b='et')=>a.length>1?a.slice(0,-1).join(', ')+' '+b+' '+a.at(-1):a[0]||'';
 
-// Ce qui plaît : un refus ou une allergie écarte le plat, puis on additionne les goûts
+// Petit tirage qui change chaque jour, pour faire tourner les plats à goût égal
+const luck=n=>{let h=7;for(const c of n+today())h=(h*31+c.charCodeAt(0))>>>0;return h%1000/1000};
+// Ce qui plaît : un refus écarte le plat, puis on additionne les goûts
 const taste=n=>st.fam.reduce((a,f)=>a+({2:3,1:1.5}[f.t[K(n)]]??.6),0)/Math.max(1,st.fam.length);
-const cand=(ban=[])=>{const s=new Set();return cat().filter(w=>{const n=nm(w),k=K(n);if(s.has(k)||danger(w).length||interdit(n)||nope(n).length||ings(w).some(i=>ban.includes(i)))return false;s.add(k);return true})
+const cand=(ban=[])=>{const s=new Set();return cat().filter(w=>{const n=nm(w),k=K(n);if(s.has(k)||interdit(n)||nope(n).length||ings(w).some(i=>ban.includes(i)))return false;s.add(k);return true})
  .map(w=>{const n=nm(w),r=st.hist.findIndex(h=>K(h.n)===K(n));return{n,ing:ings(w),t:type(w),long:long(w),who:wishers(n),love:st.fam.filter(f=>f.t[K(n)]===2).map(f=>f.id),
-  v:2.2*taste(n)+(wishers(n).length?12:0)-(r>=0&&r<7?2.5:0)+st.fam.reduce((a,f)=>a+fit(w,f.goal||''),0)*.25/st.fam.length}})};
+  v:1.2*luck(n)+2.2*taste(n)+(wishers(n).length?12:0)-(r>=0&&r<7?2.5:0)+st.fam.reduce((a,f)=>a+fit(w,f.goal||''),0)*.25/st.fam.length}})};
 function value(m,N){
  let v=0;const c={},t={v:0,p:0,g:0},buy=new Set(),ok=new Set();let l=0;
  for(const x of m){v+=x.v;t[x.t]++;l+=x.long;x.ing.forEach(i=>{c[i]=(c[i]||0)+1;if(c[i]>(st.stock[i]||0))buy.add(i)});x.love.concat(x.who).forEach(i=>ok.add(i))}
@@ -414,7 +568,7 @@ function value(m,N){
  return v;
 }
 function fill(keep,N,ban,not=[]){
- const all=cand(ban).filter(x=>!not.includes(x.n)),fix=keep.map(n=>all.find(x=>K(x.n)===K(n))||(w=>({n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],v:1}))(info(n))),pool=all.filter(x=>!fix.some(f=>K(f.n)===K(x.n))).sort((a,b)=>b.v-a.v),q=Math.max(0,Math.min(N-fix.length,pool.length));
+ const all=cand(ban).filter(x=>!not.includes(x.n)),fix=keep.map(n=>all.find(x=>K(x.n)===K(n))||(w=>({n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],v:1}))(info(n))),pool=all.filter(x=>!fix.some(f=>K(f.n)===K(x.n))).sort((a,b)=>b.v-a.v).filter((x,i)=>i<70||x.ing.every(k=>st.stock[k]>0)),q=Math.max(0,Math.min(N-fix.length,pool.length));
  let best=[],bv=-1e9;
  for(let r=0;r<3;r++){
   let m=pool.slice(r*3,r*3+q);if(m.length<q)m=pool.slice(0,q);let v=value(fix.concat(m),N),up=true,z=0;
@@ -475,23 +629,23 @@ courses(){
  ${bonus.length?`<h2 class="ray sp">Aussi possible</h2><p class="soft">Sans rien acheter de plus.</p>${bonus.map(x=>`<div class="it"><b>${esc(x.n)}</b><button data-a="add" data-n="${esc(x.n)}">Ajouter</button></div>`).join('')}`:''}
  <details class="sp"><summary>À la maison (${home.length})</summary><div class="row chips">${home.map(i=>`<button data-a="out" data-i="${esc(i)}" aria-label="Retirer ${esc(I(i).n)}">${esc(I(i).n)}${st.stock[i]<SEC-20&&st.stock[i]>1?` (${st.stock[i]} repas)`:''} ×</button>`).join('')||'<p class="soft">Rien.</p>'}</div><p class="soft" style="margin-top:10px">Huile, oignons, ail, épices et farine sont supposés toujours là.</p></details></section></div></main>`},
 envies(){
- const li=w=>{const on=w.who.includes(st.me),d=info(w.n),x=danger(d),no=nope(w.n),inn=st.meals.some(n=>K(n)===K(w.n));return `<li>${P(w.n)}<div><h3>${esc(w.n)}</h3><p class="soft">${esc(list(w.who.map(name).filter(Boolean)))} · ${inn?(miss(w.n).length?'dans les courses':'prêt à cuisiner'):'pour les prochains jours'}</p>${x.length?`<p class="warn">Écarté : allergie de ${esc(list(x))}</p>`:no.length&&!inn?`<p class="warn">${esc(list(no))} n'aime${no.length>1?'nt':''} pas, l'appli ne l'ajoutera pas d'elle-même</p>`:''}<div class="row two2"><button data-a="want" data-n="${esc(w.n)}">${on?'Retirer':'Moi aussi'}</button>${inn||x.length?'':`<button data-a="add" data-n="${esc(w.n)}">Ajouter aux courses</button>`}</div></div></li>`};
+ const li=w=>{const on=w.who.includes(st.me),d=info(w.n),no=nope(w.n),inn=st.meals.some(n=>K(n)===K(w.n));return `<li>${P(w.n)}<div><h3>${esc(w.n)}</h3><p class="soft">${esc(list(w.who.map(name).filter(Boolean)))} · ${inn?(miss(w.n).length?'dans les courses':'prêt à cuisiner'):'pour les prochains jours'}</p>${no.length&&!inn?`<p class="warn">${esc(list(no))} n'aime${no.length>1?'nt':''} pas, l'appli ne l'ajoutera pas d'elle-même</p>`:''}<div class="row two2"><button data-a="want" data-n="${esc(w.n)}">${on?'Retirer':'Moi aussi'}</button>${inn?'':`<button data-a="add" data-n="${esc(w.n)}">Ajouter aux courses</button>`}</div></div></li>`};
  const has=new Set(st.wish.map(w=>K(w.n))),g=me().goal||'',id=cand().filter(x=>!has.has(K(x.n))&&!st.meals.some(n=>K(n)===K(x.n))).map(x=>({...x,s:({2:4,1:1}[me().t[K(x.n)]]||0)+1.5*fit(info(x.n),g)+x.v*.4})).sort((a,b)=>b.s-a.s).slice(0,4);
  return `<main class="in"><div class="top"><div><h1>Une envie ?</h1><p>Quand vous voulez, sans obligation. Une envie passe en priorité dans les prochains jours, puis s'efface une fois mangée.</p></div><button class="go" data-a="compose">Ajouter une envie</button></div>
  ${st.wish.length?`<ul class="wish one">${st.wish.map(li).join('')}</ul>`:'<p>Aucune envie en attente. L\'appli se sert de vos goûts.</p>'}
  <h2 class="sp">Des idées pour vous</h2><p class="soft gap">Selon vos goûts${g?' et votre objectif':''}.</p><ul class="wish">${id.map(x=>`<li>${P(x.n)}<div><h3>${esc(x.n)}</h3><p class="soft">${fans(x.n).includes(me().n)?'Vous adorez':why(info(x.n),g)||'À découvrir'}</p></div><button data-a="want" data-n="${esc(x.n)}" aria-label="J'en ai envie : ${esc(x.n)}">J'en veux</button></li>`).join('')}</ul>
 </main>`},
 recettes(){
- const L=cat().filter(w=>!bad(nm(w))).sort((a,b)=>nm(a).localeCompare(nm(b),'fr')),mine=L.filter(w=>st.book.includes(w)),li=w=>{const n=nm(w),x=danger(w);return `<li data-s="${esc(K(n+' '+ings(w).map(i=>I(i).n).join(' ')))}"><button data-a="rec" data-n="${esc(n)}">${plate(w)}<span><b>${esc(n)}</b><span class="soft">${x.length?`<span class="warn">Allergie de ${esc(list(x))}</span>`:esc(ings(w).map(i=>I(i).n).join(', '))}</span></span></button></li>`};
+ const L=cat().filter(w=>!bad(nm(w))).sort((a,b)=>nm(a).localeCompare(nm(b),'fr')),mine=L.filter(w=>st.book.includes(w)),li=w=>{const n=nm(w);return `<li data-s="${esc(K(n+' '+ings(w).map(i=>I(i).n).join(' ')))}"><button data-a="rec" data-n="${esc(n)}">${plate(w)}<span><b>${esc(n)}</b><span class="soft">${esc(ings(w).map(i=>I(i).n).join(', '))}</span></span></button></li>`};
  return `<main class="in"><div class="top"><h1>Recettes</h1><button class="go" data-a="newrec">${IC.plus}Créer une recette</button></div>
  <label class="find" for="find">Chercher un plat ou un ingrédient<input id="find" type="search" autocomplete="off" placeholder="Poulet, gratin..."></label>
  <h2 class="sp">Vos recettes</h2>${mine.length?`<ul class="book">${mine.map(li).join('')}</ul>`:'<p class="soft gap">Créez la vôtre, ou touchez un plat ci-dessous pour le modifier.</p>'}
  <h2 class="sp">Tous les plats</h2><ul class="book">${L.filter(w=>!mine.includes(w)).map(li).join('')}</ul><p id="nofind" class="gap" hidden>Aucun plat trouvé. Vous pouvez le créer.</p></main>`},
 gouts(){
- const f=me(),u=cat().filter(w=>!(K(nm(w)) in f.t)&&!(f.alg&&algs(w).includes(f.alg))&&!interdit(nm(w))),k=Object.keys(f.t).length,w=u.length?u[(k*37+f.id*11)%u.length]:null,r=cat().filter((x,i,a)=>K(nm(x)) in f.t&&a.findIndex(y=>K(nm(y))===K(nm(x)))===i);
+ const f=me(),u=cat().filter(w=>!(K(nm(w)) in f.t)&&!interdit(nm(w))),k=Object.keys(f.t).length,w=u.length?u[(k*37+f.id*11)%u.length]:null,r=cat().filter((x,i,a)=>K(nm(x)) in f.t&&a.findIndex(y=>K(nm(y))===K(nm(x)))===i);
  return `<section class="in rating"><div class="in3">${w?`<div><p class="when">${esc(f.n)}, tu aimes ?</p><h1>${esc(nm(w))}</h1><div class="row rate">${[2,1,-1].map(v=>`<button data-a="rate" data-n="${esc(nm(w))}" data-v="${v}">${v===2?IC.heart:v===1?IC.fine:IC.no}${G3[v]}</button>`).join('')}</div><p class="soft" style="margin-top:14px">${k} plat${k>1?'s':''} noté${k>1?'s':''}. Une quinzaine suffit.</p></div>${plate(w)}`:`<div><h1>Vous avez tout noté</h1></div>${plate({txt:''})}`}</div></section>
- <main class="in"><div class="two"><section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><label class="fl" for="alg0">Allergie<select id="alg0"><option value="">Aucune</option>${Object.values(AC).map(a=>`<option ${a===f.alg?'selected':''}>${a}</option>`).join('')}</select></label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section>
- <section>${lookCard()}<h2 class="sp">La famille</h2>${st.fam.map(x=>`<div class="it"><span><b>${esc(x.n)}</b><span class="soft">${Object.keys(x.t).length} goûts${x.alg?' · allergie : '+x.alg.toLowerCase():''}${x.pub&&x.goal?' · '+GO[x.goal].n.toLowerCase():''}</span></span>${st.fam.length>1?`<button class="no" data-a="kick" data-v="${x.id}" aria-label="Retirer ${esc(x.n)}">Retirer</button>`:''}</div>`).join('')}<form id="who"><label for="newn">Ajouter quelqu'un<input id="newn" maxlength="24" autocomplete="off"></label><button>Ajouter</button></form></section></div>
+ <main class="in"><div class="two"><section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section>
+ <section>${lookCard()}<h2 class="sp">La famille</h2>${st.fam.map(x=>`<div class="it"><span><b>${esc(x.n)}</b><span class="soft">${Object.keys(x.t).length} goûts${x.pub&&x.goal?' · '+GO[x.goal].n.toLowerCase():''}</span></span>${st.fam.length>1?`<button class="no" data-a="kick" data-v="${x.id}" aria-label="Retirer ${esc(x.n)}">Retirer</button>`:''}</div>`).join('')}<form id="who"><label for="newn">Ajouter quelqu'un<input id="newn" maxlength="24" autocomplete="off"></label><button>Ajouter</button></form></section></div>
  <h2 class="sp">Vos notes</h2><div class="gap">${r.map(x=>{const n=nm(x);return `<div class="it"><b>${esc(n)}</b><select data-t="${esc(n)}" id="t-${K(n).replace(/\W+/g,'-')}" aria-label="Votre avis sur ${esc(n)}">${[2,1,-1].map(v=>`<option value="${v}" ${f.t[K(n)]===v?'selected':''}>${G3[v]}</option>`).join('')}<option value="">Oublier</option></select></div>`}).join('')||'<p>Pas encore de note.</p>'}</div></main>`}};
 const _ml=c=>`<ul class="wish ${c?'one':''} gap">${[...new Set(all())].sort((a,b)=>miss(a).length-miss(b).length).map(n=>{const m=miss(n);return `<li class="${m.length?'lock':''}">${P(n)}<div><h3>${esc(n)}</h3><p class="soft">${m.length?'Il manque : '+esc(list(m.map(i=>I(i).n.toLowerCase()))):'<b class="ok">Prêt à cuisiner</b> · '+esc(reason(n))}</p></div>${info(n).simple?'<span class="soft">Simple</span>':`<button data-a="other" data-n="${esc(n)}" aria-label="Remplacer ${esc(n)}">Remplacer</button>`}</li>`}).join('')||'<li style="display:block">Aucun repas en réserve.</li>'}</ul>`;
 // Premier démarrage
@@ -499,8 +653,7 @@ const dishes=()=>LIB.concat(COMBO).filter(w=>['Pizza margherita','Pâtes bologna
 function hello(){
  const s=st.step||0;
  if(s===0)return `<main class="in hello"><h1>Qui mange à la maison ?</h1><p>Ajoutez chaque prénom, le vôtre d'abord.</p><form id="who"><label for="newn">Prénom<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form><div class="row chips">${st.fam.map(f=>`<button data-a="unhi" data-v="${f.id}" aria-label="Enlever ${esc(f.n)}">${esc(f.n)} ×</button>`).join('')}</div><div class="big"><button class="go" data-a="step" data-v="1" ${st.fam.length?'':'disabled'}>Continuer</button><button data-a="demo">Voir un exemple</button></div>${st.fam.length?lookCard():''}</main>`;
- if(s===1)return `<main class="in hello"><h1>Une allergie ?</h1><p>L'appli écarte ces plats pour tout le monde. Vérifiez quand même toujours les étiquettes.</p>${st.fam.map(f=>`<div class="it"><b>${esc(f.n)}</b><select id="al-${f.id}" data-al="${f.id}" aria-label="Allergie de ${esc(f.n)}"><option value="">Aucune</option>${Object.values(AC).map(a=>`<option ${a===f.alg?'selected':''}>${a}</option>`).join('')}</select></div>`).join('')}<div class="big"><button class="go" data-a="step" data-v="2">Continuer</button></div></main>`;
- const f=st.fam.find(f=>!f.hi&&dishes().some(w=>!(K(nm(w)) in f.t)&&!algs(w).includes(f.alg))),w=f&&dishes().find(w=>!(K(nm(w)) in f.t)&&!algs(w).includes(f.alg));
+ const f=st.fam.find(f=>!f.hi&&dishes().some(w=>!(K(nm(w)) in f.t))),w=f&&dishes().find(w=>!(K(nm(w)) in f.t));
  if(!f)return `<main class="in hello"><h1>C'est prêt</h1><p>Vos premiers repas sont choisis. Il reste à faire les courses.</p><div class="big"><button class="go" data-a="done">${IC.bag}Voir les courses</button></div></main>`;
  const i=dishes().filter(w=>K(nm(w)) in f.t).length;
  return `<main class="in hello"><section class="rating"><div class="in3"><div><p class="when">${esc(f.n)}, tu aimes ?</p><h1>${esc(nm(w))}</h1><div class="row rate">${[2,1,-1].map(v=>`<button data-a="hi" data-n="${esc(nm(w))}" data-v="${v}" data-i="${f.id}">${v===2?IC.heart:v===1?IC.fine:IC.no}${G3[v]}</button>`).join('')}</div><p class="soft" style="margin-top:14px">${i+1} sur 10. <button class="lite" data-a="hiskip" data-v="${f.id}">Passer</button></p></div>${plate(w)}</div></section></main>`;
@@ -523,23 +676,23 @@ const wipe=n=>ings(info(n)).forEach(i=>{if(I(i).x==='s')return;if(--st.stock[i]<
 const drop=n=>st.meals=st.meals.filter(x=>K(x)!==K(n));
 function sheet(k){
  const x=plan().o.find(y=>y.k===k);if(!x)return $('#aft').close();
- const L=x.kind==='simple'?SIMPLE.filter(w=>!x.who.some(f=>w.alg.includes(f.alg))).map(w=>w.txt):[...st.meals].sort((a,b)=>miss(a).length-miss(b).length);
+ const L=x.kind==='simple'?SIMPLE.map(w=>w.txt):[...st.meals].sort((a,b)=>miss(a).length-miss(b).length);
  $('#aft').innerHTML=`<h2>${x.label}</h2><p class="q">Qui mange ?</p><div class="row who2">${st.fam.map(p=>`<button data-a="abs" data-n="${k}" data-v="${p.id}" aria-pressed="${x.kind!=='out'&&x.who.includes(p)}">${esc(p.n)}</button>`).join('')}<button data-a="out2" data-n="${k}" aria-pressed="${x.kind==='out'}">On mange dehors</button></div>
  ${x.kind==='out'?'<p class="gap">Ce jour est retiré : rien à cuisiner ni à acheter.</p>':`<p class="q">Quel repas ?</p><div class="row who2"><button data-a="mk" data-n="${k}" data-v="0" aria-pressed="${x.kind==='full'}">Vrai repas</button><button data-a="mk" data-n="${k}" data-v="1" aria-pressed="${x.kind==='simple'}">Simple</button></div><div class="alt">${L.map(n=>{const m=x.kind==='simple'?ings(info(n)).filter(i=>!st.stock[i]):miss(n);return `<button data-a="pin" data-v="${k}" data-n="${esc(n)}" aria-pressed="${n===x.n}">${esc(n)} <span class="sm">${m.length?'à acheter':'prêt'}</span></button>`}).join('')}</div>`}<div class="row"><button data-a="shut">Fermer</button></div>`;
 }
 // Recette : lecture
 function recipe(n){
- const w=info(n),x=danger(w),a=algs(w),b=own(n),q=w.q||{},on=wishers(n).includes(st.me),d=$('#aft');
- d.innerHTML=`<div class="rhead">${plate(w)}<h2>${esc(n)}</h2></div>${x.length?`<p class="warn gap">Allergie de ${esc(list(x))} : ce plat n'est jamais proposé.</p>`:''}
+ const w=info(n),b=own(n),q=w.q||{},on=wishers(n).includes(st.me),d=$('#aft');
+ d.innerHTML=`<div class="rhead">${plate(w)}<h2>${esc(n)}</h2></div>
  <p class="q">Ingrédients${w.pers?` pour ${w.pers}`:''}</p><ul class="ings">${ings(w).map(i=>`<li><span>${esc(I(i).n)}</span><span class="soft">${esc(q[i]||'')}</span></li>`).join('')}</ul>
  <p class="q">Préparation</p>${w.steps?`<ol class="steps">${w.steps.split('\n').map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:`<p class="soft">${w.simple?'Un repas simple, sans étapes.':'Pas encore d\'étapes. Touchez Modifier pour écrire les vôtres.'}</p>`}
- <p class="soft gap">${long(w)?'Plus d\'une heure. ':''}${a.length?'Contient : '+esc(list([...new Set(a)].map(t=>t.toLowerCase())))+'. ':''}Vérifiez toujours les étiquettes.</p>
- <div class="row">${w.simple?'':`<button class="go" data-a="editrec" data-n="${esc(n)}">Modifier</button>${x.length?'':`<button data-a="wantrec" data-n="${esc(n)}">${on?'Retirer l\'envie':'J\'en veux'}</button>`}`}<button data-a="shut">Fermer</button></div>
+ ${long(w)?'<p class="soft gap">Plus d\'une heure de préparation.</p>':''}
+ <div class="row">${w.simple?'':`<button class="go" data-a="editrec" data-n="${esc(n)}">Modifier</button><button data-a="wantrec" data-n="${esc(n)}">${on?'Retirer l\'envie':'J\'en veux'}</button>`}<button data-a="shut">Fermer</button></div>
  ${b?`<div class="row">${b.base?`<button class="no" data-a="undorec" data-n="${esc(n)}">Revenir à l'original</button>`:`<button class="no" data-a="unbook" data-n="${esc(n)}">Supprimer la recette</button>`}</div>`:''}`;
  if(!d.open)d.showModal();d.scrollTop=0}
 // Recette : création et modification. ed = brouillon en cours
 let ed=null;
-const ARTS=['Pâtes bolognaise','Riz sauté aux légumes','Pizza margherita','Soupe de légumes','Salade grecque','Burger maison','Curry de poulet','Poulet rôti','Steak haché et haricots verts','Saumon au four','Omelette aux champignons','Gratin de courgettes','Quiche aux poireaux','Tacos au bœuf'].filter(n=>LIB.some(w=>w.txt===n)).filter((n,i,a)=>a.findIndex(m=>_plate({txt:m})===_plate({txt:n}))===i);
+const ARTS=['Pâtes bolognaise','Riz sauté aux légumes','Pizza margherita','Soupe de légumes','Salade grecque','Burger maison','Curry de poulet','Poulet rôti','Steak haché et haricots verts','Saumon au four','Omelette aux champignons','Gratin de courgettes','Quiche aux poireaux','Blanquette de veau'].filter(n=>LIB.some(w=>w.txt===n)).filter((n,i,a)=>a.findIndex(m=>_plate({txt:m})===_plate({txt:n}))===i);
 const read=()=>{if(!ed||!$('#rn'))return;ed.n=$('#rn').value;ed.pers=$('#rp').value;ed.steps=$('#rs').value;ed.t=$('#rt').value;ed.long=$('#rl').checked;ed.add=$('#ri').value;document.querySelectorAll('[data-q]').forEach(x=>ed.ing[+x.dataset.q].q=x.value)};
 function edit(focus,err=''){
  const d=$('#rec'),y=d.scrollTop;
@@ -550,17 +703,15 @@ function edit(focus,err=''){
  <label for="rs">Préparation, une étape par ligne<textarea id="rs" rows="5" maxlength="4000" placeholder="Facultatif">${esc(ed.steps)}</textarea></label>
  <div class="pair"><label for="rp">Pour combien ?<input id="rp" type="number" inputmode="numeric" min="1" max="20" value="${esc(ed.pers)}"></label><label for="rt">C'est plutôt<select id="rt">${[['g','Végétarien'],['v','Viande'],['p','Poisson']].map(([v,t])=>`<option value="${v}" ${v===ed.t?'selected':''}>${t}</option>`).join('')}</select></label></div>
  <label class="check" for="rl"><input type="checkbox" id="rl" ${ed.long?'checked':''}> Plus d'une heure de préparation</label>
- <fieldset><legend>Contient</legend><div class="row">${Object.values(AC).map(a=>`<button type="button" data-a="ralg" data-v="${a}" aria-pressed="${ed.alg.includes(a)}">${a}</button>`).join('')}</div><p class="soft gap">L'appli coche ce qu'elle reconnaît. Vérifiez et complétez : elle s'en sert pour les allergies.</p></fieldset>
  <fieldset><legend>Dessin</legend><div class="arts">${['',...ARTS].map(a=>`<button type="button" data-a="rart" data-v="${esc(a)}" aria-pressed="${(ed.art||'')===a}" aria-label="${a?'Dessin : '+esc(a):'Dessin automatique'}">${_plate(a?{txt:a}:ed.auto||{txt:ed.n})}</button>`).join('')}</div></fieldset>
  <p class="warn gap" id="rerr" role="alert">${esc(err)}</p><div class="row"><button class="go">Enregistrer</button><button type="button" data-a="edx">Annuler</button></div></form>`;
  if(!d.open)d.showModal();d.scrollTop=y;if(focus)$(focus)?.focus()}
 function addIng(){read();const L=(ed.add||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean),b=L.find(bad);if(b)return edit('#ri',`Pas de porc ni d'alcool : « ${b} ».`),false;
- for(const t of L){const k=Object.values({...ING,...st.ing}).find(i=>sing(i.n)===sing(t)),n=k?k.n:t[0].toUpperCase()+t.slice(1);if(!ed.ing.some(x=>sing(x.n)===sing(n)))ed.ing.push({n,q:''});ed.alg=[...new Set([...ed.alg,...spot(n)])];
-  if(!ed.from&&ed.t==='g'){const f=K(n);if(k?.r==='v'?!/poisson|cabillaud|crevette|moule|saumon|truite/.test(f):/poulet|boeuf|veau|agneau|dinde|canard|steak|merguez/.test(f))ed.t='v';else if(spot(n).some(a=>a==='Poisson'||a==='Crustacés'))ed.t='p'}}
+ for(const t of L){const k=Object.values({...ING,...st.ing}).find(i=>sing(i.n)===sing(t)),n=k?k.n:t[0].toUpperCase()+t.slice(1);if(!ed.ing.some(x=>sing(x.n)===sing(n)))ed.ing.push({n,q:''});
+  if(!ed.from&&ed.t==='g'){const f=K(n);if(k?.r==='v'?!/poisson|cabillaud|crevette|moule|saumon|truite/.test(f):/poulet|boeuf|veau|agneau|dinde|canard|steak|merguez/.test(f))ed.t='v';else if(/poisson|cabillaud|crevette|moule|saumon|truite|thon\b|sardine|colin|anchois|maquereau|surimi/.test(f))ed.t='p'}}
  ed.add='';return true}
 // Changer un nom partout : repas, envies, goûts, historique, jours
 function ren(a,b){const A=K(a),B=K(b);if(a===b)return;st.meals=st.meals.map(n=>K(n)===A?b:n);st.wish.forEach(w=>{if(K(w.n)===A)w.n=b});st.hist.forEach(h=>{if(K(h.n)===A)h.n=b});for(const k in st.cal)if(st.cal[k].pin&&K(st.cal[k].pin)===A)st.cal[k].pin=b;if(A!==B)st.fam.forEach(f=>{if(A in f.t){f.t[B]=f.t[A];delete f.t[A]}})}
-const clean=()=>{st.meals=st.meals.filter(n=>!danger(info(n)).length);sync()};
 function saveRec(){
  if(!addIng())return;const n=ed.n.replace(/\s+/g,' ').trim(),steps=ed.steps.split('\n').map(t=>t.trim()).filter(Boolean).join('\n'),hit=n&&cat().concat(SIMPLE).find(w=>K(nm(w))===K(n));
  if(!n)return edit('#rn','Donnez un nom au plat.');
@@ -568,29 +719,28 @@ function saveRec(){
  if(hit&&!(ed.from&&K(ed.from)===K(n)))return edit('#rn','Ce nom est déjà pris par un autre plat.');
  if(!ed.ing.length)return edit('#ri','Ajoutez au moins un ingrédient, pour la liste de courses.');
  const e=ed;ed=null;$('#rec').close();
- change('',()=>{const q={},ing=e.ing.map(x=>{const i=ingId(x.n);if(x.q?.trim())q[i]=x.q.trim();return i}),old=e.from&&own(e.from),base=old?old.base:e.from||undefined,w={txt:n,t:e.t,alg:e.alg,long:e.long,ing,q,steps,pers:Math.min(20,Math.max(1,Math.round(+e.pers)||4)),art:e.art?{txt:e.art}:e.auto,base};
+ change('',()=>{const q={},ing=e.ing.map(x=>{const i=ingId(x.n);if(x.q?.trim())q[i]=x.q.trim();return i}),old=e.from&&own(e.from),base=old?old.base:e.from||undefined,w={txt:n,t:e.t,long:e.long,ing,q,steps,pers:Math.min(20,Math.max(1,Math.round(+e.pers)||4)),art:e.art?{txt:e.art}:e.auto,base};
   if(old)st.book[st.book.indexOf(old)]=w;else st.book.unshift(w);
   if(e.from)ren(e.from,n);
   if(base)st.hide=[...new Set([...(st.hide||[]),K(base)])];
-  if(e.wish&&!wishers(n).includes(st.me))wish(n);clean();return e.from?'Recette modifiée':e.wish?n+' est dans les envies':'Recette enregistrée'});
+  if(e.wish&&!wishers(n).includes(st.me))wish(n);sync();return e.from?'Recette modifiée':e.wish?n+' est dans les envies':'Recette enregistrée'});
  if(!e.wish)recipe(n)}
 const D={
  rec(b){recipe(b.n)},
- newrec(b){ed={n:b.n||'',ing:[],steps:'',pers:Math.max(1,st.fam.length),t:'g',long:false,alg:[],wish:b.v==='1'};document.querySelectorAll('dialog').forEach(d=>d.close());edit(b.n?'#ri':'#rn')},
- editrec(b){const w=info(b.n),o=w.art;const known=o?.txt&&ARTS.includes(o.txt);ed={from:nm(w),n:nm(w),ing:ings(w).map(i=>({n:I(i).n,q:w.q?.[i]||''})),steps:w.steps||'',pers:w.pers||Math.max(1,st.fam.length),t:type(w),long:long(w),alg:[...new Set(algs(w))],art:known?o.txt:'',auto:known?undefined:o||(own(b.n)?undefined:w.el?{el:w.el}:{txt:w.txt})};$('#aft').close();edit();$('#rec').scrollTop=0},
+ newrec(b){ed={n:b.n||'',ing:[],steps:'',pers:Math.max(1,st.fam.length),t:'g',long:false,wish:b.v==='1'};document.querySelectorAll('dialog').forEach(d=>d.close());edit(b.n?'#ri':'#rn')},
+ editrec(b){const w=info(b.n),o=w.art;const known=o?.txt&&ARTS.includes(o.txt);ed={from:nm(w),n:nm(w),ing:ings(w).map(i=>({n:I(i).n,q:w.q?.[i]||''})),steps:w.steps||'',pers:w.pers||Math.max(1,st.fam.length),t:type(w),long:long(w),art:known?o.txt:'',auto:known?undefined:o||(own(b.n)?undefined:w.el?{el:w.el}:{txt:w.txt})};$('#aft').close();edit();$('#rec').scrollTop=0},
  edx(){const f=ed?.from;ed=null;$('#rec').close();if(f)recipe(f)},
  ingp(){if(addIng())edit('#ri')},
  ingx(b){read();ed.ing.splice(+b.v,1);edit('#ri')},
- ralg(b){read();ed.alg=ed.alg.includes(b.v)?ed.alg.filter(a=>a!==b.v):[...ed.alg,b.v];edit(`[data-a=ralg][data-v="${b.v}"]`)},
  rart(b){read();ed.art=b.v;edit(`[data-a=rart][data-v="${b.v}"]`)},
  wantrec(b){$('#aft').close();D.want(b)},
- undorec(b){$('#aft').close();change('',()=>{const w=own(b.n);st.book=st.book.filter(x=>x!==w);st.hide=(st.hide||[]).filter(k=>k!==K(w.base));ren(nm(w),w.base);clean();return w.base+' : recette d\'origine remise'})},
+ undorec(b){$('#aft').close();change('',()=>{const w=own(b.n);st.book=st.book.filter(x=>x!==w);st.hide=(st.hide||[]).filter(k=>k!==K(w.base));ren(nm(w),w.base);sync();return w.base+' : recette d\'origine remise'})},
  color(b){me().accent=b.v;draw()},
  look(b){st.look=b.v;draw()},
  buy(b){got(b.i)},
  unbuy(b){change('',()=>{const c=st.cart.find(c=>c.i===b.i);if(c.b)st.stock[b.i]=c.b;else delete st.stock[b.i];st.cart=st.cart.filter(x=>x!==c)})},
  paid(){change('',()=>{st.cart=[];const u=until();return u?`Prêt jusqu'à ${u.label.toLowerCase()}`:'Panier rangé'});location.hash='soir'},
- autre(){const x=plan().o[0],L=x.kind==='simple'?SIMPLE.filter(w=>!x.who.some(f=>w.alg.includes(f.alg))&&w.ing.every(i=>st.stock[i])).map(w=>w.txt):open().filter(n=>st.meals.includes(n)),i=L.indexOf(x.n),n=L[(i+1)%L.length];
+ autre(){const x=plan().o[0],L=x.kind==='simple'?SIMPLE.filter(w=>w.ing.every(i=>st.stock[i])).map(w=>w.txt):open().filter(n=>st.meals.includes(n)),i=L.indexOf(x.n),n=L[(i+1)%L.length];
   if(!n||n===x.n){D.edit({v:x.k});return}D.pin({n,v:x.k})},
  meal(b){const m=miss(b.n),w=info(b.n);$('#aft').innerHTML=`<h2>${esc(b.n)}</h2><p style="margin-top:8px">${ings(w).map(i=>esc(I(i).n)).join(', ')}.</p><p class="${m.length?'warn':'soft'}" style="margin-top:8px">${m.length?'Il manque : '+esc(list(m.map(i=>I(i).n.toLowerCase()))):'Tout est là.'}</p><div class="row"><button data-a="rec" data-n="${esc(b.n)}">La recette</button>${w.simple?'':`<button data-a="other" data-n="${esc(b.n)}">Remplacer ce repas</button>`}<button data-a="shut">Fermer</button></div>`;$('#aft').showModal()},
  mine(){const x=plan().o[0],f=me(),g=GO[f.goal||''],n=x.n,pub=x.who.filter(y=>y.id!==f.id&&y.pub&&y.goal);$('#aft').innerHTML=`<h2>L'assiette de ${esc(f.n)}</h2>${pie(g.r,1).replace('<svg','<svg class="pie"')}<dl><dt>Légumes</dt><dd>${g.h[0]}</dd><dt>Féculents</dt><dd>${g.h[1]}</dd><dt>Protéines</dt><dd>${g.h[2]}</dd></dl>${n&&x.kind!=='out'?`<p><b>Avec ${esc(n)} :</b> ${advice(info(n),f).join(' ')}</p>`:''}${pub.map(y=>`<p style="margin-top:10px"><b>${esc(y.n)}</b> : légumes, ${GO[y.goal].h[0].toLowerCase()} ; féculents, ${GO[y.goal].h[1].toLowerCase()} ; protéines, ${GO[y.goal].h[2].toLowerCase()}.</p>`).join('')}<p class="soft" style="margin-top:10px">${f.goal?'Objectif : '+g.n.toLowerCase()+'. ':''}Repères généraux pour adultes, pas un avis médical.</p><div class="row"><button data-a="shut">Fermer</button></div>`;$('#aft').showModal()},
@@ -641,14 +791,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]')
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='me'){st.me=+t.value;draw()}
  else if(t.id==='nb'){change('',()=>{st.days=+t.value;sync();return `Prévu pour ${st.days} jours`})}
- else if(t.dataset.al){st.fam.find(f=>f.id===+t.dataset.al).alg=t.value;save()}
  else if(t.id==='goal')change('Objectif enregistré',()=>{me().goal=t.value});
  else if(t.id==='pub')change('',()=>{me().pub=t.checked;return t.checked?'Objectif visible par la famille':'Objectif privé'});
- else if(t.id==='alg0')change('Allergie enregistrée',()=>{me().alg=t.value;const o=st.meals;st.meals=o.filter(n=>!danger(info(n)).length);if(o.length!==st.meals.length){sync();return 'Allergie enregistrée, les repas concernés sont remplacés'}});
  else if(t.dataset.t)change('Avis enregistré',()=>{const k=K(t.dataset.t);t.value?me().t[k]=+t.value:delete me().t[k]})});
 document.addEventListener('submit',e=>{e.preventDefault();const i=e.target.id;
  if(i==='plus'){const v=$('#any').value.trim();if(!v)return;if(bad(v))return toast('Pas de porc ni d\'alcool dans la famille');got(ingId(v));$('#any')?.focus()}
- else if(i==='who'){const n=$('#newn').value.trim();if(!n)return;const add=()=>{const id=++st.seq;st.fam.push({id,n,alg:'',goal:'',pub:false,t:{}});if(!me())st.me=id};if(st.ready)change(n+' rejoint la famille',add);else{add();draw();$('#newn').focus()}}
+ else if(i==='who'){const n=$('#newn').value.trim();if(!n)return;const add=()=>{const id=++st.seq;st.fam.push({id,n,goal:'',pub:false,t:{}});if(!me())st.me=id};if(st.ready)change(n+' rejoint la famille',add);else{add();draw();$('#newn').focus()}}
  else if(i==='rform')saveRec();
  else if(i==='add'){const n=$('#dish').value.trim(),k=picked(),hit=free&&found(n);if(free?!hit||bad(n):k.length<2)return;
   $('#dlg').close();change('',()=>{const x=nm(hit||{el:k});if(wishers(x).includes(st.me))return 'Déjà dans vos envies';const t2=wish(x);sync();return t2})}});
