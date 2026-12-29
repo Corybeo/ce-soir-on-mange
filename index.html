@@ -72,7 +72,11 @@ textarea{font:400 16px/1.5 system-ui,-apple-system,sans-serif;width:100%;backgro
 .rhead{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}.ings li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}.steps{margin:8px 0 0;padding-left:26px}.steps li{padding:5px 0 5px 4px}.steps li::marker{color:var(--red);font-weight:700}
 #rec label{display:block;font-weight:600;margin-top:16px}#rec label>input:not([type=checkbox]),#rec label>select,#rec textarea{width:100%;margin-top:6px}#rec .check{display:flex;font-weight:400}#rec .pair{margin:0}.iq{display:grid;grid-template-columns:1fr 112px 48px;gap:8px;align-items:center;margin-bottom:8px}.iq button{padding:0}.iadd{display:grid;grid-template-columns:1fr auto;gap:8px}
 .arts{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}.arts button{flex:0 0 76px;padding:6px}
-.kid nav a[href="#courses"]{display:none}.kid nav div{grid-template-columns:repeat(4,1fr)}.time{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.time .ic{width:17px;height:17px}.por{margin-top:18px}.por button{width:48px;padding:0;font-size:22px}body:not(.set) footer{display:none}.seg{margin:14px 0}.seg button{padding:8px 14px;font-size:15px}.keys{display:flex;flex-wrap:wrap;gap:4px 18px}.keys span{display:inline-flex;align-items:center;gap:6px}.keys .ic{width:18px;height:18px}
+.kid nav a[href="#courses"],.kid nav a[href="#recettes"]{display:none}.kid nav div{grid-template-columns:repeat(3,1fr)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;max-width:560px}.slots>*{position:relative;border-radius:var(--r);min-height:150px;padding:10px 8px;font-size:14px;line-height:1.2}.slots>div{border:2px dashed var(--line);display:grid;place-items:center;color:var(--off)}.slots>button{display:flex!important;flex-direction:column;gap:5px!important;justify-content:flex-start!important;background:rgb(var(--rgb)/.16)}.slots svg:first-child:not(.ic){width:78%}.slots button i{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#22252f;display:grid;place-items:center}.slots button .ic{width:15px;height:15px}.slots .soft{font-size:12px;color:var(--red);margin-top:auto}
+.kcat{display:flex;gap:4px;overflow-x:auto;margin:0 calc(-1*max(18px,4vw));padding:4px max(18px,4vw) 12px}.kcat button,.kcat button[aria-pressed=true]{flex:0 0 86px;display:flex!important;flex-direction:column;gap:6px!important;padding:8px 2px;font-size:13px;line-height:1.15;background:none;box-shadow:none;border-radius:18px}.kcat button[aria-pressed=true]{background:rgb(var(--rgb)/.22);box-shadow:inset 0 0 0 2px var(--red)}.kcat svg:not(.ic),.hrt{width:58px;height:58px}.hrt{display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--on)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px}.tiles button{position:relative;display:flex!important;flex-direction:column;gap:8px!important;justify-content:flex-start!important;padding:14px 10px;border-radius:var(--r);background:var(--g);font-size:16px;line-height:1.2}.tiles svg:not(.ic){width:84%}.tiles i{position:absolute;top:10px;right:10px;color:var(--soft)}.tiles [aria-pressed=true] i{color:var(--red)}.tiles [aria-pressed=true] i .ic{fill:currentColor}
+.kidrec{text-align:center}.kidrec svg{width:min(210px,60%)}.kidrec h2{font-size:28px}.bits span{background:var(--card);border-radius:16px;padding:8px 14px}.time{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}.time .ic{width:17px;height:17px}.por{margin-top:18px}.por button{width:48px;padding:0;font-size:22px}body:not(.set) footer{display:none}.seg{margin:14px 0}.seg button{padding:8px 14px;font-size:15px}.keys{display:flex;flex-wrap:wrap;gap:4px 18px}.keys span{display:inline-flex;align-items:center;gap:6px}.keys .ic{width:18px;height:18px}
 .tastes li{display:grid;grid-template-columns:1fr repeat(3,48px);gap:6px;align-items:center;padding:7px 0}.tastes button{width:48px;padding:0;display:grid;place-items:center;border-radius:50%;background:none;box-shadow:none;color:var(--soft)}.tastes button[aria-pressed=true]{color:var(--red)!important}
 @media(max-width:700px){.book{grid-template-columns:1fr}nav a{font-size:12px}}
 @media(prefers-reduced-transparency:reduce){:root{--float:#1A1C25;--sheet:#181A22}}
@@ -631,6 +635,18 @@ function sift(){
  $('#nofind').hidden=c>0;
  if(t==='gouts'){const d=li.filter(l=>l.dataset.r!=='').length;document.querySelectorAll('[data-c]').forEach(e=>e.textContent={todo:li.length-d,done:d,all:li.length}[e.dataset.c]);$('#nofind').textContent=q?'Aucun plat trouvé.':gf==='done'?'Aucun plat noté pour l\'instant.':'Vous avez tout noté.'}
 }
+// Envies d'un enfant : tout en images, trois envies à la fois
+const KC=[['top','Pour toi'],['pates','Pâtes'],['pizza','Pizzas'],['burger','Burgers'],['frites','Frites, purée'],['riz','Riz'],['viande','Viandes'],['poisson','Poissons'],['oeufs','Œufs'],['four','Gratins'],['salade','Salades'],['soupe','Soupes']],KMAX=3;let kc='top';
+const group=n=>{const w=info(n),e=w.el||w.art?.el||[],k=kind(w.art?.txt||w.txt||''),h=(...a)=>a.some(x=>e.includes(x));return h('pates')?'pates':h('frites','puree','pdt')?'frites':h('riz','semoule','lentilles')?'riz':{pates:'pates',pizza:'pizza',burger:'burger',wrap:'burger',curry:'riz',poisson:'poisson',oeufs:'oeufs',gratin:'four',salade:'salade',soupe:'soupe'}[k]||'viande'};
+const FACE={top:'Pizza margherita',pates:'Pâtes bolognaise',pizza:'Pizza margherita',burger:'Burger maison',frites:'Frites + steak',riz:'Riz + poulet',viande:'Poulet rôti',poisson:'Saumon au four',oeufs:'Omelette au fromage',four:'Gratin de pâtes',salade:'Salade grecque',soupe:'Soupe de légumes'};
+const wants=()=>st.wish.filter(w=>w.who.includes(st.me)).map(w=>w.n);
+function kidWish(){
+ const f=me(),mine=wants(),o=plan().o,t=n=>f.t[K(n)]||0,all=cand().map(x=>x.n).filter(n=>t(n)>=0),easy=new Set(dishes().map(w=>K(nm(w))));
+ const L=(kc==='top'?all.filter(n=>t(n)===2||easy.has(K(n))):all.filter(n=>group(n)===kc)).sort((a,b)=>t(b)-t(a)||a.localeCompare(b,'fr'));
+ return `<main class="in"><h1>Tu as envie de quoi ?</h1>
+ <div class="slots">${Array.from({length:Math.max(KMAX,mine.length)},(_,i)=>{const n=mine[i],d=n&&o.find(x=>x.n&&K(x.n)===K(n));return n?`<button data-a="kwish" data-n="${esc(n)}" data-i="slot" aria-label="Enlever ${esc(n)}">${P(n)}<b>${esc(n)}</b><span class="soft">${d?d.label:'Bientôt'}</span><i>${IC.no}</i></button>`:`<div>${IC.heart}</div>`}).join('')}</div>
+ <div class="kcat" role="group" aria-label="Choisir une famille de plats">${KC.map(([k,l])=>`<button data-a="kcat" data-v="${k}" aria-pressed="${kc===k}">${k==='top'?`<span class="hrt">${IC.heart}</span>`:P(FACE[k])}${l}</button>`).join('')}</div>
+ <div class="tiles">${L.map(n=>{const on=mine.some(m=>K(m)===K(n));return `<button data-a="kwish" data-n="${esc(n)}" aria-pressed="${on}">${P(n)}<b>${esc(n)}</b><i>${IC.heart}</i></button>`}).join('')||'<p>Rien ici pour le moment.</p>'}</div></main>`}
 const V={
 soir(){
  const {o,rest}=plan(),x=o[0],n=x.n,left=x.kind==='left',kid=me().kid,m=n&&!left?miss(n):[],u=until(),out=x.kind==='out',few=!u||o.findIndex(y=>y.k===u.k)<2;
@@ -654,6 +670,7 @@ courses(){
  ${bonus.length?`<h2 class="ray sp">Aussi possible</h2><p class="soft">Sans rien acheter de plus.</p>${bonus.map(x=>`<div class="it"><b>${esc(x.n)}</b><button data-a="add" data-n="${esc(x.n)}">Ajouter</button></div>`).join('')}`:''}
  <details class="sp"><summary>À la maison (${home.length})</summary><div class="row chips">${home.map(i=>`<button data-a="out" data-i="${esc(i)}" aria-label="Retirer ${esc(I(i).n)}">${esc(I(i).n)}${st.stock[i]<SEC-20&&st.stock[i]>1?` (${st.stock[i]} repas)`:''} ×</button>`).join('')||'<p class="soft">Rien.</p>'}</div><p class="soft" style="margin-top:10px">Huile, beurre, oignons, ail, épices, farine et moutarde sont supposés toujours là.</p></details></section></div></main>`},
 envies(){
+ if(me().kid)return kidWish();
  const li=w=>{const on=w.who.includes(st.me),d=info(w.n),no=nope(w.n),inn=st.meals.some(n=>K(n)===K(w.n));return `<li>${P(w.n)}<div><h3>${esc(w.n)}</h3><p class="soft">${esc(list(w.who.map(name).filter(Boolean)))} · ${inn?(miss(w.n).length?'dans les courses':'prêt à cuisiner'):'pour les prochains jours'}</p>${no.length&&!inn?`<p class="warn">${esc(list(no))} n'aime${no.length>1?'nt':''} pas, l'appli ne l'ajoutera pas d'elle-même</p>`:''}<div class="row two2"><button data-a="want" data-n="${esc(w.n)}">${on?'Retirer':'Moi aussi'}</button>${inn||me().kid?'':`<button data-a="add" data-n="${esc(w.n)}">Ajouter aux courses</button>`}</div></div></li>`};
  const has=new Set(st.wish.map(w=>K(w.n))),g=me().goal||'',id=cand().filter(x=>!has.has(K(x.n))&&!st.meals.some(n=>K(n)===K(x.n))).map(x=>({...x,s:({2:4,1:1}[me().t[K(x.n)]]||0)+1.5*fit(info(x.n),g)+x.v*.4})).sort((a,b)=>b.s-a.s).slice(0,4);
  return `<main class="in"><div class="top"><div><h1>Une envie ?</h1><p>Quand vous voulez, sans obligation. Une envie passe en priorité dans les prochains jours, puis s'efface une fois mangée.</p></div><button class="go" data-a="compose">Ajouter une envie</button></div>
@@ -688,7 +705,7 @@ function hello(){
  const i=dishes().filter(w=>K(nm(w)) in f.t).length;
  return `<main class="in hello"><section class="rating"><div class="in3"><div><p class="when">${esc(f.n)}, tu aimes ?</p><h1>${esc(nm(w))}</h1><div class="row rate">${[2,1,-1].map(v=>`<button data-a="hi" data-n="${esc(nm(w))}" data-v="${v}" data-i="${f.id}">${v===2?IC.heart:v===1?IC.fine:IC.no}${G3[v]}</button>`).join('')}</div><p class="soft" style="margin-top:14px">${i+1} sur 10. <button class="lite" data-a="hiskip" data-v="${f.id}">Passer</button></p></div>${plate(w)}</div></section></main>`;
 }
-const KID=new Set(['go','rec','wantrec','want','compose','mode','pick','res','rate','gf','shut','color','look','mycolor','code','forgot','portion']),tab=()=>{const t=location.hash.slice(1);return V[t]&&!(me()?.kid&&(t==='courses'||t==='reglages'))?t:'soir'};
+const KID=new Set(['go','rec','wantrec','kwish','kcat','rate','gf','shut','color','look','mycolor','code','forgot','portion']),tab=()=>{const t=location.hash.slice(1);return V[t]&&!(me()?.kid&&(t==='courses'||t==='reglages'||t==='recettes'))?t:'soir'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 function draw(){
  save();look();const t=tab(),o=document.activeElement,id=o?.id,d=o?.dataset?.a&&{...o.dataset};
@@ -714,6 +731,7 @@ function sheet(k){
 let rp=0;
 function recipe(n,p){
  const kid=me()?.kid,w=info(n),S=steps(w);rp=p||near()[n]||st.fam.length||1;const b=own(n),on=wishers(n).includes(st.me),d=$('#aft');
+ if(kid){d.innerHTML=`<div class="kidrec">${plate(w)}<h2>${esc(n)}</h2></div><p class="q">Dedans, il y a</p><div class="row bits">${ings(w).map(i=>`<span>${esc(I(i).n)}</span>`).join('')}</div>${S.length?`<details class="gap"><summary>On cuisine avec un adulte ?</summary><ol class="steps">${S.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>`:''}<div class="row">${w.simple?'':`<button class="go" data-a="wantrec" data-n="${esc(n)}">${IC.heart}${on?'Enlever mon envie':'J\'en ai envie'}</button>`}<button data-a="shut">Fermer</button></div>`;if(!d.open)d.showModal();d.scrollTop=0;return}
  d.innerHTML=`<div class="rhead">${plate(w)}<div><h2>${esc(n)}</h2><p class="soft">${lasts(mins(w))}</p></div></div>
  <div class="top por"><p class="q" style="margin:0">Pour ${rp} personne${rp>1?'s':''}</p><div class="row"><button data-a="portion" data-n="${esc(n)}" data-v="${rp-1}" ${rp<2?'disabled':''} aria-label="Une personne de moins">−</button><button data-a="portion" data-n="${esc(n)}" data-v="${rp+1}" ${rp>19?'disabled':''} aria-label="Une personne de plus">+</button></div></div><ul class="ings">${ings(w).map(i=>`<li><span>${esc(I(i).n)}</span><span class="soft">${esc(say(amt(w,i,rp),i==='oeufs'))}</span></li>`).join('')}</ul>
  <p class="q">Préparation</p>${S.length?`<ol class="steps">${S.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:`<p class="soft">Pas encore d\'étapes.${kid?'':' Touchez Modifier pour écrire les vôtres.'}</p>`}
@@ -764,7 +782,7 @@ function person(id){const f=st.fam.find(x=>x.id===id),d=$('#aft'),y=d.open?d.scr
  <p class="q">Toujours absent</p><div class="row who2">${WK.map(([k,t])=>`<button data-a="off" data-v="${id}" data-i="${k}" aria-pressed="${!!f.off?.includes(k)}">${t}</button>`).join('')}</div><p class="soft gap">Modifiable au cas par cas sur chaque jour.</p>
  ${f.kid?'':`<p class="q">Code</p><p class="soft">${f.code?'Demandé pour passer sur ce profil.':'Quatre chiffres, pour qu\'un enfant ne passe pas sur ce profil.'}</p><div class="row who2">${f.code?`<button data-a="uncode" data-v="${id}">Retirer le code</button>`:`<button data-a="setcode" data-v="${id}">Choisir un code</button>`}</div>`}
  <div class="row"><button class="go" data-a="shut">Terminé</button>${st.fam.length>1&&!solo?`<button class="no" data-a="kick" data-v="${id}">Retirer de la famille</button>`:''}</div>`;if(!d.open)d.showModal();d.scrollTop=y}
-const enter=id=>{st.me=id;gf='todo';clearTimeout(timer);$('#toast').hidden=true;draw()};
+const enter=id=>{st.me=id;kc='top';gf='todo';clearTimeout(timer);$('#toast').hidden=true;draw()};
 let gate=null;
 function codeBox(t,help,extra=''){$('#aft').innerHTML=`<form id="cform"><h2>${t}</h2><p class="soft gap">${help}</p><label for="cv" class="fl">${gate.sum?`Combien font ${gate.a} × ${gate.b} ?`:'Code'}<input id="cv" inputmode="numeric" autocomplete="off" maxlength="4" style="margin-top:6px"></label><p class="warn gap" id="cerr" role="alert"></p><div class="row"><button class="go">Valider</button>${extra}<button type="button" data-a="shut">Annuler</button></div></form>`;if(!$('#aft').open)$('#aft').showModal();$('#cv').focus()}
 function askCode(p){gate={id:p.id};codeBox(`Profil de ${esc(p.n)}`,'Entrez le code à quatre chiffres.','<button type="button" data-a="forgot">Code oublié</button>')}
@@ -789,7 +807,11 @@ const D={
  ingp(){if(addIng())edit('#ri')},
  ingx(b){read();ed.ing.splice(+b.v,1);edit('#ri')},
  rart(b){read();ed.art=b.v;edit(`[data-a=rart][data-v="${b.v}"]`)},
- wantrec(b){$('#aft').close();D.want(b)},
+ wantrec(b){$('#aft').close();me().kid?D.kwish(b):D.want(b)},
+ kcat(b){kc=b.v;const x=$('.kcat').scrollLeft;draw();$('.kcat').scrollLeft=x},
+ kwish(b){const on=wants().some(n=>K(n)===K(b.n)),x=$('.kcat')?.scrollLeft;
+  if(!on&&wants().length>=KMAX)return toast('Tu as déjà 3 envies. Touche une croix pour en enlever une.');
+  change('',()=>{wish(b.n);sync();return on?'Envie enlevée':'C\'est noté !'});if(x)$('.kcat').scrollLeft=x},
  undorec(b){$('#aft').close();change('',()=>{const w=own(b.n);st.book=st.book.filter(x=>x!==w);st.hide=(st.hide||[]).filter(k=>k!==K(w.base));ren(nm(w),w.base);sync();return w.base+' : recette d\'origine remise'})},
  color(b){me().accent=b.v;draw();if($('#aft').open)D.mycolor()},
  look(b){st.look=b.v;draw();if($('#aft').open)D.mycolor()},
