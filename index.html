@@ -575,21 +575,24 @@ const list=(a,b='et')=>a.length>1?a.slice(0,-1).join(', ')+' '+b+' '+a.at(-1):a[
 
 // Petit tirage qui change chaque jour, pour faire tourner les plats à goût égal
 const luck=n=>{let h=7;for(const c of n+today())h=(h*31+c.charCodeAt(0))>>>0;return h%1000/1000};
-// Ce qui plaît : un refus écarte le plat, puis on additionne les goûts
+// Ce qui plaît : un refus rend le plat plus rare ; il n'est écarté que si plus de la moitié de la famille le refuse
+// Un plat refusé une fois n'entre dans le tirage qu'un jour sur trois, deux fois un sur cinq ; une envie passe toujours
+const turn=x=>!x.no.length||x.who.length>0||luck(x.n+'~')<1/(1+2*x.no.length);
+const out=n=>nope(n).length>st.fam.length/2;
 const taste=n=>st.fam.reduce((a,f)=>a+({2:3,1:1.5}[f.t[K(n)]]??.6),0)/Math.max(1,st.fam.length);
-const cand=(ban=[])=>{const s=new Set();return cat().filter(w=>{const n=nm(w),k=K(n);if(s.has(k)||interdit(n)||nope(n).length||ings(w).some(i=>ban.includes(i)))return false;s.add(k);return true})
- .map(w=>{const n=nm(w),r=st.hist.findIndex(h=>K(h.n)===K(n));return{n,ing:ings(w),t:type(w),long:long(w),who:wishers(n),love:st.fam.filter(f=>f.t[K(n)]===2).map(f=>f.id),
+const cand=(ban=[])=>{const s=new Set();return cat().filter(w=>{const n=nm(w),k=K(n);if(s.has(k)||interdit(n)||out(n)||ings(w).some(i=>ban.includes(i)))return false;s.add(k);return true})
+ .map(w=>{const n=nm(w),r=st.hist.findIndex(h=>K(h.n)===K(n));return{n,ing:ings(w),t:type(w),long:long(w),who:wishers(n),love:st.fam.filter(f=>f.t[K(n)]===2).map(f=>f.id),no:st.fam.filter(f=>f.t[K(n)]===-1).map(f=>f.id),
   v:1.2*luck(n)+2.2*taste(n)+(wishers(n).length?12:0)-(r>=0&&r<7?2.5:0)+st.fam.reduce((a,f)=>a+fit(w,f.goal||''),0)*.25/st.fam.length}})};
 function value(m,N){
- let v=0;const c={},t={v:0,p:0,g:0},buy=new Set(),ok=new Set();let l=0;
- for(const x of m){v+=x.v;t[x.t]++;l+=x.long;x.ing.forEach(i=>{c[i]=(c[i]||0)+1;if(c[i]>(st.stock[i]||0))buy.add(i)});x.love.concat(x.who).forEach(i=>ok.add(i))}
+ let v=0;const c={},no={},t={v:0,p:0,g:0},buy=new Set(),ok=new Set();let l=0;
+ for(const x of m){v+=x.v;t[x.t]++;l+=x.long;x.ing.forEach(i=>{c[i]=(c[i]||0)+1;if(c[i]>(st.stock[i]||0))buy.add(i)});x.love.concat(x.who).forEach(i=>ok.add(i));x.no.forEach(i=>{if((no[i]=(no[i]||0)+1)>1)v-=4})}
  v-=1.5*buy.size;for(const i in c)if(MAIN.has(i))v-=3.5*Math.max(0,c[i]-2);
  for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const a=m[i].ing,b=m[j].ing,k=a.filter(x=>b.includes(x)).length;if(k&&k/(a.length+b.length-k)>=.6)v-=7}
  v+=4*ok.size-3*Math.max(0,t.v-Math.ceil(N*.6))-(t.p||N<4?0:5)-4*Math.max(0,Math.round(N*.25)-t.g)-3*Math.max(0,l-2);
  return v;
 }
 function fill(keep,N,ban,not=[]){
- const all=cand(ban).filter(x=>!not.includes(x.n)),fix=keep.map(n=>all.find(x=>K(x.n)===K(n))||(w=>({n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],v:1}))(info(n))),pool=all.filter(x=>!fix.some(f=>K(f.n)===K(x.n))).sort((a,b)=>b.v-a.v).filter((x,i)=>i<70||x.ing.every(k=>st.stock[k]>0)),q=Math.max(0,Math.min(N-fix.length,pool.length));
+ const all=cand(ban).filter(x=>!not.includes(x.n)),fix=keep.map(n=>all.find(x=>K(x.n)===K(n))||(w=>({n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],no:[],v:1}))(info(n))),pool=all.filter(x=>turn(x)&&!fix.some(f=>K(f.n)===K(x.n))).sort((a,b)=>b.v-a.v).filter((x,i)=>i<70||x.ing.every(k=>st.stock[k]>0)),q=Math.max(0,Math.min(N-fix.length,pool.length));
  let best=[],bv=-1e9;
  for(let r=0;r<3;r++){
   let m=pool.slice(r*3,r*3+q);if(m.length<q)m=pool.slice(0,q);let v=value(fix.concat(m),N),up=true,z=0;
@@ -602,7 +605,7 @@ function fill(keep,N,ban,not=[]){
 function plan(){
  const ok=open(),rest=[...st.meals],o=slots(),base=n=>ings(info(n)).filter(i=>MAIN.has(i));let last=st.hist[0]?base(st.hist[0].n):[];
  for(const x of o)if(x.kind==='full'&&rest.includes(x.c.pin)){x.n=x.c.pin;rest.splice(rest.indexOf(x.n),1)}
- for(const x of o){if(x.kind==='full'&&!x.n&&rest.length){const v=n=>{const w=info(n),T=x.who.reduce((a,f)=>a+({2:3,1:1.5}[f.t[K(n)]]??.6),0)/x.who.length;return (ok.includes(n)?14:0)+2*T+(wishers(n).length?3:0)+ings(w).filter(i=>I(i).x==='f').length*1.2-3*base(n).filter(i=>last.includes(i)).length-(long(w)&&x.w%6?9:mins(w)>45&&x.w%6?3:0)-(x.c.fast&&mins(w)>FAST?40:0)};
+ for(const x of o){if(x.kind==='full'&&!x.n&&rest.length){const v=n=>{const w=info(n),T=x.who.reduce((a,f)=>a+({2:3,1:1.5,'-1':-4}[f.t[K(n)]]??.6),0)/x.who.length;return (ok.includes(n)?14:0)+2*T+(wishers(n).length?3:0)+ings(w).filter(i=>I(i).x==='f').length*1.2-3*base(n).filter(i=>last.includes(i)).length-(long(w)&&x.w%6?9:mins(w)>45&&x.w%6?3:0)-(x.c.fast&&mins(w)>FAST?40:0)};
    x.n=rest.reduce((a,b)=>v(b)>v(a)?b:a);rest.splice(rest.indexOf(x.n),1)}
   if(x.n)last=base(x.n);x.ready=x.kind==='out'||x.kind==='left'||!!x.n&&ok.includes(x.n)}
  return{o,rest};
@@ -651,7 +654,7 @@ const V={
 soir(){
  const {o,rest}=plan(),x=o[0],n=x.n,left=x.kind==='left',kid=me().kid,m=n&&!left?miss(n):[],u=until(),out=x.kind==='out',few=!u||o.findIndex(y=>y.k===u.k)<2;
  return `<main class="in day"><section class="stage">${ring(o,out||!n?plate({txt:''}):P(n))}</section>
- <section class="say"><p class="when">${new Date().getHours()<17?'Bonjour':'Bonsoir'} ${esc(me().n)}</p><p class="slot">${x.label}</p><h1>${out?'On mange dehors':esc(n||'Rien de prévu')}</h1><p class="why">${out?'Le repas prévu glisse à un autre jour.':left?'On finit les restes.':!n?'Ajoutez des plats dans Envies.':m.length?`Il manque ${esc(list(m.map(i=>I(i).n.toLowerCase())))}.`:x.kind==='simple'?`Repas simple pour ${x.who.length}.`:esc(reason(n))+'.'}${n&&!out&&!left?` <span class="time">${IC.clock}${lasts(mins(info(n)))}</span>`:''}</p>
+ <section class="say"><p class="when">${new Date().getHours()<17?'Bonjour':'Bonsoir'} ${esc(me().n)}</p><p class="slot">${x.label}</p><h1>${out?'On mange dehors':esc(n||'Rien de prévu')}</h1><p class="why">${out?'Le repas prévu glisse à un autre jour.':left?'On finit les restes.':!n?'Ajoutez des plats dans Envies.':m.length?`Il manque ${esc(list(m.map(i=>I(i).n.toLowerCase())))}.`:x.kind==='simple'?`Repas simple pour ${x.who.length}.`:esc(reason(n))+'.'}${n&&!out&&!left&&x.who.some(f=>f.t[K(n)]===-1)?(l=>` ${esc(list(l))} n'aime${l.length>1?'nt':''} pas trop.`)(x.who.filter(f=>f.t[K(n)]===-1).map(f=>f.n)):''}${n&&!out&&!left?` <span class="time">${IC.clock}${lasts(mins(info(n)))}</span>`:''}</p>
  ${kid?`<div class="big">${n&&!out?`<button class="go" data-a="rec" data-n="${esc(n)}">${IC.book}La recette</button>`:''}<button data-a="go" data-v="envies">${IC.heart}J'ai une envie</button></div>`:`<div class="big">${out?`<button class="go" data-a="out2" data-n="${x.k}">${IC.plate}On mange ici</button>`:`${m.length||!n?`<button class="go" data-a="go" data-v="courses">${IC.bag}Les courses</button>`:`<button class="go" data-a="eat" data-n="${esc(n)}" data-v="${x.k}" data-i="${left?'left':''}">${IC.ok}C'est mangé</button>`}<button data-a="autre">${IC.swap}Autre idée</button>`}</div>
  <h2>Qui mange ?</h2><div class="faces">${st.fam.map(p=>face(p,!out&&x.who.includes(p),x.k)).join('')}<button class="face" data-a="out2" data-n="${x.k}" aria-pressed="${out}"><i>${IC.out}</i>Dehors</button>${out||left?'':`<button class="face" data-a="fast" data-n="${x.k}" aria-pressed="${!!x.c.fast}"><i>${IC.clock}</i>Pressé</button>`}</div>`}</section>
  <section class="next"><div class="top"><h2>Ensuite</h2><p ${kid?'hidden':''} class="${few?'warn':'soft'}">${u?`Prêt jusqu'à ${u.label.toLowerCase()}`:'Il faut faire des courses'}</p></div>
@@ -671,8 +674,8 @@ courses(){
  <details class="sp"><summary>À la maison (${home.length})</summary><div class="row chips">${home.map(i=>`<button data-a="out" data-i="${esc(i)}" aria-label="Retirer ${esc(I(i).n)}">${esc(I(i).n)}${st.stock[i]<SEC-20&&st.stock[i]>1?` (${st.stock[i]} repas)`:''} ×</button>`).join('')||'<p class="soft">Rien.</p>'}</div><p class="soft" style="margin-top:10px">Huile, beurre, oignons, ail, épices, farine et moutarde sont supposés toujours là.</p></details></section></div></main>`},
 envies(){
  if(me().kid)return kidWish();
- const li=w=>{const on=w.who.includes(st.me),d=info(w.n),no=nope(w.n),inn=st.meals.some(n=>K(n)===K(w.n));return `<li>${P(w.n)}<div><h3>${esc(w.n)}</h3><p class="soft">${esc(list(w.who.map(name).filter(Boolean)))} · ${inn?(miss(w.n).length?'dans les courses':'prêt à cuisiner'):'pour les prochains jours'}</p>${no.length&&!inn?`<p class="warn">${esc(list(no))} n'aime${no.length>1?'nt':''} pas, l'appli ne l'ajoutera pas d'elle-même</p>`:''}<div class="row two2"><button data-a="want" data-n="${esc(w.n)}">${on?'Retirer':'Moi aussi'}</button>${inn||me().kid?'':`<button data-a="add" data-n="${esc(w.n)}">Ajouter aux courses</button>`}</div></div></li>`};
- const has=new Set(st.wish.map(w=>K(w.n))),g=me().goal||'',id=cand().filter(x=>!has.has(K(x.n))&&!st.meals.some(n=>K(n)===K(x.n))).map(x=>({...x,s:({2:4,1:1}[me().t[K(x.n)]]||0)+1.5*fit(info(x.n),g)+x.v*.4})).sort((a,b)=>b.s-a.s).slice(0,4);
+ const li=w=>{const on=w.who.includes(st.me),d=info(w.n),no=nope(w.n),inn=st.meals.some(n=>K(n)===K(w.n));return `<li>${P(w.n)}<div><h3>${esc(w.n)}</h3><p class="soft">${esc(list(w.who.map(name).filter(Boolean)))} · ${inn?(miss(w.n).length?'dans les courses':'prêt à cuisiner'):'pour les prochains jours'}</p>${no.length&&!inn?`<p class="warn">${esc(list(no))} n'aime${no.length>1?'nt':''} pas trop${out(w.n)?', l\'appli ne l\'ajoutera pas d\'elle-même':''}</p>`:''}<div class="row two2"><button data-a="want" data-n="${esc(w.n)}">${on?'Retirer':'Moi aussi'}</button>${inn||me().kid?'':`<button data-a="add" data-n="${esc(w.n)}">Ajouter aux courses</button>`}</div></div></li>`};
+ const has=new Set(st.wish.map(w=>K(w.n))),g=me().goal||'',id=cand().filter(x=>!has.has(K(x.n))&&me().t[K(x.n)]!==-1&&!st.meals.some(n=>K(n)===K(x.n))).map(x=>({...x,s:({2:4,1:1}[me().t[K(x.n)]]||0)+1.5*fit(info(x.n),g)+x.v*.4})).sort((a,b)=>b.s-a.s).slice(0,4);
  return `<main class="in"><div class="top"><div><h1>Une envie ?</h1><p>Quand vous voulez, sans obligation. Une envie passe en priorité dans les prochains jours, puis s'efface une fois mangée.</p></div><button class="go" data-a="compose">Ajouter une envie</button></div>
  ${st.wish.length?`<ul class="wish one">${st.wish.map(li).join('')}</ul>`:'<p>Aucune envie en attente. L\'appli se sert de vos goûts.</p>'}
  <h2 class="sp">Des idées pour vous</h2><p class="soft gap">Selon vos goûts${g?' et votre objectif':''}.</p><ul class="wish">${id.map(x=>`<li>${P(x.n)}<div><h3>${esc(x.n)}</h3><p class="soft">${fans(x.n).includes(me().n)?'Vous adorez':why(info(x.n),g)||'À découvrir'}</p></div><button data-a="want" data-n="${esc(x.n)}" aria-label="J'en ai envie : ${esc(x.n)}">J'en veux</button></li>`).join('')}</ul>
@@ -688,7 +691,7 @@ gouts(){
  return `<main class="in"><div class="top"><h1>Les goûts de ${esc(f.n)}</h1>${f.kid?'<button data-a="mycolor">Ma couleur</button>':`<button data-a="go" data-v="reglages">${IC.gear}Réglages</button>`}</div>
  <label class="find" for="find">Chercher un plat<input id="find" type="search" autocomplete="off" placeholder="Pizza, poisson..." value="${esc(Q.gouts||'')}"></label>
  <div class="row seg">${[['todo','À noter'],['done','Déjà notés'],['all','Tous']].map(([v,t])=>`<button data-a="gf" data-v="${v}" aria-pressed="${gf===v}">${t} <span class="sm" data-c="${v}"></span></button>`).join('')}</div>
- <p class="keys soft"><span>${IC.heart}J'adore</span><span>${IC.fine}Ça va</span><span>${IC.no}Non merci</span></p>
+ <p class="keys soft"><span>${IC.heart}J'adore</span><span>${IC.fine}Ça va</span><span>${IC.no}Non merci : plus rare</span></p>
  <ul class="book tastes">${L.map(n=>{const v=f.t[K(n)];return `<li data-s="${esc(K(n))}" data-r="${v??''}"><b>${esc(n)}</b>${[2,1,-1].map(x=>`<button data-a="rate" data-n="${esc(n)}" data-v="${x}" aria-pressed="${v===x}" aria-label="${G3[x]} : ${esc(n)}">${x===2?IC.heart:x===1?IC.fine:IC.no}</button>`).join('')}</li>`}).join('')}</ul><p id="nofind" class="gap" hidden></p></main>`},
 reglages(){
  const f=me();
@@ -863,7 +866,7 @@ const D={
  mode(b){free=+b.v;form();if(free)$('#dish').focus()},
  pick(b){const e=E[b.k];pick[e.g]=pick[e.g]===b.k?null:b.k;form();$(`[data-k=${b.k}]`).focus({preventScroll:true})},
  res(b){$('#dish').value=b.n;form();$('#dish').focus()}};
-function fill2(k,not){const all=cand().filter(x=>!k.concat(not).some(n=>K(n)===K(x.n))),f=k.map(n=>{const w=info(n);return{n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],v:0}});return all.map(x=>[x.n,value(f.concat(x),k.length+1)]).sort((a,b)=>b[1]-a[1])[0]?.[0]}
+function fill2(k,not){const all=cand().filter(x=>turn(x)&&!k.concat(not).some(n=>K(n)===K(x.n))),f=k.map(n=>{const w=info(n);return{n,ing:ings(w),t:type(w),long:long(w),who:[],love:[],no:[],v:0}});return all.map(x=>[x.n,value(f.concat(x),k.length+1)]).sort((a,b)=>b[1]-a[1])[0]?.[0]}
 function wish(n){const w=st.wish.find(w=>K(w.n)===K(n));if(!w){st.wish.unshift({n,who:[st.me]});return n+' est dans les envies'}const on=w.who.includes(st.me);w.who=on?w.who.filter(i=>i!==st.me):[...w.who,st.me];st.wish=st.wish.filter(w=>w.who.length);return on?'Envie retirée':'Vous aussi !'}
 function after(n,y){$('#aft').innerHTML=`<h2>${esc(n)}, c'était comment ?</h2><p class="soft" style="margin-top:8px">Votre avis, ${esc(me().n)}. Il sert aux prochaines propositions.</p><div class="row">${[2,1,-1].map(v=>`<button data-a="note" data-n="${esc(n)}" data-v="${v}">${G3[v]}</button>`).join('')}<button data-a="shut">Plus tard</button></div>${y?`<div class="row"><button data-a="keep" data-n="${esc(n)}" data-v="${y.k}">Il en reste pour ${y.label.toLowerCase()}</button></div>`:''}`;$('#aft').showModal()}
 const found=n=>cat().find(x=>K(nm(x))===K(n)),picked=()=>['b','p','s'].map(g=>pick[g]).filter(Boolean);
