@@ -8,6 +8,7 @@ Appli web de repas en famille, à installer sur l'écran d'accueil. Version de t
 - **Jours** : restes, soir pressé (20 min au plus), absences régulières, repas dehors.
 - **Profils enfants** : goûts, et trois envies choisies sur des dessins, sans courses ni réglages. Le code d'un adulte est une barrière pour enfants, pas une sécurité.
 - **Envies** : facultatives, au plus la moitié des repas, chacun son tour, effacées une fois le plat mangé.
+- **Équilibre** : légumes, légumes secs, poisson et saison sont des préférences dans le choix des plats, jamais des interdictions.
 - **Goûts** : avis sur les plats, objectif et couleur de chaque personne.
 
 Tout est dans `index.html`, sans dépendance. `sw.js` permet l'ouverture sans réseau.
