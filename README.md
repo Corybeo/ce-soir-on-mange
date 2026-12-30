@@ -7,7 +7,7 @@ Appli web de repas en famille, à installer sur l'écran d'accueil. Version de t
 - **Recettes** : créer un plat ou modifier un plat existant (ingrédients, quantités, étapes, dessin), et revenir à l'original. Quantités selon le nombre de personnes.
 - **Jours** : restes, soir pressé (20 min au plus), absences régulières, repas dehors.
 - **Profils enfants** : goûts, et trois envies choisies sur des dessins, sans courses ni réglages. Le code d'un adulte est une barrière pour enfants, pas une sécurité.
-- **Envies** : facultatives, prioritaires, effacées une fois le plat mangé.
+- **Envies** : facultatives, au plus la moitié des repas, chacun son tour, effacées une fois le plat mangé.
 - **Goûts** : avis sur les plats, objectif et couleur de chaque personne.
 
 Tout est dans `index.html`, sans dépendance. `sw.js` permet l'ouverture sans réseau.
