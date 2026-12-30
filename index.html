@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Ce soir on mange</title>
 <meta name="claude:search" content="Maquette cliquable d'une appli de repas en famille, en français. Elle propose le repas du soir et les prochains jours, en continu. On retire un jour si on mange dehors, on simplifie si peu de monde mange. La liste de courses débloque les repas quand on coche, et réutilise les mêmes ingrédients. Chacun note ses goûts et ajoute des envies. Un carnet de recettes permet de créer un plat ou d'en modifier un : ingrédients, quantités selon le nombre de personnes, étapes. Restes, soirs pressés, absences régulières et profils enfants. Style verre sombre, une couleur par personne, anneau de progression, assiettes dessinées. Liste de courses, meal planner.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0A0B10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ce soir"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0A0B10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ce soir"><meta name="robots" content="noindex">
 <style>
 :root{color-scheme:dark;--bg:#0A0B10;--ink:#F4F3EE;--soft:#C9CCD4;--line:rgb(255 255 255/.16);--card:rgb(255 255 255/.09);--g:rgb(255 255 255/.07);--edge:inset 0 1px 0 rgb(255 255 255/.32),inset 0 0 0 1px rgb(255 255 255/.1);--float:rgb(26 28 37/.62);--sheet:rgb(24 26 34/.86);--red:#FFCF1F;--rgb:255 207 31;--on:#17130A;--rim:var(--red);--off:rgb(255 255 255/.4);--warn:#FF9C94;--r:24px;--cond:'Avenir Next Condensed','Roboto Condensed','Arial Narrow',system-ui,sans-serif}
 :root[data-look=classique]{--bg:#0E0F12;--soft:#A9ACB3;--line:#32363E;--card:#23262C;--g:#17191D;--edge:0 0 #0000;--float:#17191D;--sheet:#17191D;--r:14px}
@@ -12,7 +12,7 @@ html{overflow-y:scroll;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:var(--cond);line-height:1.08;margin:0;font-weight:700;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.02em}
 h1{font-size:clamp(34px,8vw,56px)}h2{font-size:22px}h3{font-size:17px}p{margin:0}b{font-weight:600}
-.in{max-width:1040px;margin:auto;padding-inline:max(18px,4vw)}main.in{padding-block:14px 30px}
+.in{max-width:1080px;margin:auto}main.in{padding-block:14px 30px}
 header .in{display:flex;justify-content:space-between;align-items:center;padding-block:12px}header b{font-size:17px;font-weight:700}header label{font-size:14px;color:var(--soft)}
 button,select,input{font:600 16px system-ui,-apple-system,sans-serif;min-height:48px;border-radius:14px;border:0;background:var(--card);color:var(--ink);padding:10px 16px}
 input{font-weight:400;width:100%;border:2px solid var(--line);background:var(--bg)}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
@@ -81,6 +81,29 @@ textarea{font:400 16px/1.5 system-ui,-apple-system,sans-serif;width:100%;backgro
 @media(max-width:700px){.book{grid-template-columns:1fr}nav a{font-size:12px}}
 @media(prefers-reduced-transparency:reduce){:root{--float:#1A1C25;--sheet:#181A22}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--float:#1A1C25;--sheet:#181A22}}
+
+/* Téléphone et tablette, iOS et Android */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--pl:max(18px,4vw,var(--sl));--pr:max(18px,4vw,var(--sr))}
+html{-webkit-tap-highlight-color:transparent}html:has(dialog[open]){overflow:hidden}
+button,nav a,summary,select{touch-action:manipulation}button,nav a,header b,.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{transition:transform .12s}button:active:not(:disabled){transform:scale(.97)}
+.in{padding-inline:var(--pl) var(--pr)}header{padding-top:var(--st)}header b{white-space:nowrap}.strip,.kcat{margin-inline:calc(-1*var(--pl)) calc(-1*var(--pr));padding-inline:var(--pl) var(--pr);scroll-padding-inline:var(--pl);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}.strip::-webkit-scrollbar,.kcat::-webkit-scrollbar,.arts::-webkit-scrollbar{display:none}
+[data-look=verre] body::after{background:linear-gradient(#0A0B10,transparent) top/100% calc(var(--st) + 10px) no-repeat,linear-gradient(transparent,#0A0B10 75%) bottom/100% calc(var(--sb) + 66px) no-repeat}
+dialog:focus{outline:none}dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - var(--st) - 24px);padding-inline:max(24px,var(--sl)) max(24px,var(--sr))}
+#aft::before,#dlg::before{content:'';position:sticky;top:-14px;z-index:2;display:block;width:42px;height:5px;margin:-12px auto 12px;border-radius:3px;background:var(--off)}
+@media(max-width:360px){header label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ring{max-width:210px}h1{font-size:30px}.big button{font-size:15px;gap:7px}nav a{font-size:11px}.faces{gap:6px 6px}.iq{grid-template-columns:1fr 92px 48px}dialog{padding-inline:18px}}
+@media(max-width:700px) and (max-height:700px){.ring{max-width:200px}}
+/* Tablette debout : tout respire, fenêtres au centre */
+@media(min-width:700px) and (min-height:501px){dialog{margin:auto;border-radius:30px;width:min(600px,calc(100vw - 48px));padding:30px}#pv{margin:-30px -30px 0;top:-30px;padding-inline:30px}#aft::before,#dlg::before{display:none}.strip button{flex-basis:164px;font-size:16px}.tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.kcat button,.kcat button[aria-pressed=true]{flex-basis:100px}.face{min-width:70px}.face i{width:62px;height:62px}nav{max-width:600px}nav a{font-size:14px}}
+@media(min-width:700px) and (max-width:899px) and (orientation:portrait){.day{grid-template-columns:1fr;max-width:640px;margin:auto}.ring{max-width:400px}.in3{grid-template-columns:1fr 1fr}.shop{grid-template-columns:1fr}}
+/* Tablette couchée, grand écran, téléphone couché : menu sur le côté */
+@media(min-width:900px),(orientation:landscape) and (max-height:500px){
+nav{inset:0 auto 0 calc(12px + var(--sl));width:92px;height:max-content;margin:auto 0}nav div,.kid nav div{grid-template-columns:1fr}
+body:not(.new){padding-left:calc(104px + var(--sl));padding-bottom:calc(30px + var(--sb));--sl:0px;--pl:max(18px,4vw)}#toast{bottom:calc(24px + var(--sb))}
+[data-look=verre] body::after{background:linear-gradient(#0A0B10,transparent) top/100% calc(var(--st) + 10px) no-repeat}}
+@media(orientation:landscape) and (max-height:500px){nav{width:76px;border-radius:26px;padding:3px}nav a{font-size:11px;padding:6px 2px 5px;min-height:48px;border-radius:23px}nav .ic{width:22px;height:22px}body:not(.new){padding-left:calc(84px + env(safe-area-inset-left,0px))}nav{left:calc(8px + env(safe-area-inset-left,0px))}
+header .in{padding-block:6px}main.in{padding-top:4px}h1{font-size:30px}.day{grid-template-columns:minmax(0,250px) 1fr;gap:8px 28px;align-items:start}.ring{max-width:250px}.day .big{margin-top:12px}.day .big button{min-height:52px;padding:8px;font-size:15px;gap:7px}.say h2{margin:14px 0 6px}.two3 button{min-height:62px!important}
+dialog{width:min(620px,100vw);max-height:calc(100dvh - 10px)}.slots>*{min-height:120px}}
 </style></head><body>
 <header><div class="in"><b>Ce soir on mange</b><label for="me"><span>Je suis</span> <select id="me"></select></label></div></header>
 <div id="app"></div>
@@ -656,6 +679,11 @@ function kidWish(){
  <div class="slots">${Array.from({length:Math.max(KMAX,mine.length)},(_,i)=>{const n=mine[i],d=n&&o.find(x=>x.n&&K(x.n)===K(n));return n?`<button data-a="kwish" data-n="${esc(n)}" data-i="slot" aria-label="Enlever ${esc(n)}">${P(n)}<b>${esc(n)}</b><span class="soft">${d?d.label:'Bientôt'}</span><i>${IC.no}</i></button>`:`<div>${IC.heart}</div>`}).join('')}</div>
  <div class="kcat" role="group" aria-label="Choisir une famille de plats">${KC.map(([k,l])=>`<button data-a="kcat" data-v="${k}" aria-pressed="${kc===k}">${k==='top'?`<span class="hrt">${IC.heart}</span>`:P(FACE[k])}${l}</button>`).join('')}</div>
  <div class="tiles">${L.map(n=>{const on=mine.some(m=>K(m)===K(n));return `<button data-a="kwish" data-n="${esc(n)}" aria-pressed="${on}">${P(n)}<b>${esc(n)}</b><i>${IC.heart}</i></button>`}).join('')||'<p>Rien ici pour le moment.</p>'}</div></main>`}
+// Installer sur l'écran d'accueil : version web seulement, et pas si c'est déjà fait
+const WEB=!!document.querySelector('link[rel=manifest]'),IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,ANDROID=/Android/.test(navigator.userAgent);let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(tab()==='reglages'&&!document.querySelector('dialog[open]'))draw()});
+const installed=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const installCard=()=>!WEB||installed()||!(IOS||ANDROID||ask)?'':`<section class="call"><h2>Installer l'appli</h2>${ask?'<p class="gap">Elle s\'ouvrira en plein écran, même sans réseau.</p><div class="row gap"><button class="go" data-a="install">Installer</button></div>':IOS?'<p class="gap">Dans Safari, touchez Partager, puis « Sur l\'écran d\'accueil ». Ouvrez-la ensuite depuis son icône : ses données sont séparées de celles de Safari.</p>':'<p class="gap">Dans Chrome, touchez le menu ⋮, puis « Ajouter à l\'écran d\'accueil ».</p>'}</section>`;
 const V={
 soir(){
  const {o,rest}=plan(),x=o[0],n=x.n,left=x.kind==='left',kid=me().kid,m=n&&!left?miss(n):[],u=until(),out=x.kind==='out',few=!u||o.findIndex(y=>y.k===u.k)<2;
@@ -701,14 +729,14 @@ gouts(){
  <ul class="book tastes">${L.map(n=>{const v=f.t[K(n)];return `<li data-s="${esc(K(n))}" data-r="${v??''}"><b>${esc(n)}</b>${[2,1,-1].map(x=>`<button data-a="rate" data-n="${esc(n)}" data-v="${x}" aria-pressed="${v===x}" aria-label="${G3[x]} : ${esc(n)}">${x===2?IC.heart:x===1?IC.fine:IC.no}</button>`).join('')}</li>`}).join('')}</ul><p id="nofind" class="gap" hidden></p></main>`},
 reglages(){
  const f=me();
- return `<main class="in"><div class="top" style="margin-bottom:20px"><h1>Réglages</h1><button data-a="go" data-v="gouts">Retour aux goûts</button></div><div class="two"><section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section>
+ return `<main class="in"><div class="top" style="margin-bottom:20px"><h1>Réglages</h1><button data-a="go" data-v="gouts">Retour aux goûts</button></div><div class="two"><div>${installCard()}<section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section></div>
  <section>${lookCard()}<h2 class="sp">La famille</h2>${st.fam.map(x=>`<div class="it"><span><b>${esc(x.n)}</b><span class="soft">${[x.kid?'Enfant':'Adulte',x.off?.length?'absences régulières':'',x.code?'code':'',x.pub&&x.goal?GO[x.goal].n.toLowerCase():''].filter(Boolean).join(' · ')}</span></span><button data-a="person" data-v="${x.id}" aria-label="Modifier ${esc(x.n)}">Modifier</button></div>`).join('')}<form id="who"><label for="newn">Ajouter quelqu'un<input id="newn" maxlength="24" autocomplete="off"></label><button>Ajouter</button></form></section></div></main>`}};
 const _ml=c=>`<ul class="wish ${c?'one':''} gap">${[...new Set(all())].sort((a,b)=>miss(a).length-miss(b).length).map(n=>{const m=miss(n);return `<li class="${m.length?'lock':''}">${P(n)}<div><h3>${esc(n)}</h3><p class="soft">${m.length?'Il manque : '+esc(list(m.map(i=>I(i).n.toLowerCase()))):'<b class="ok">Prêt à cuisiner</b> · '+esc(reason(n))}</p></div>${info(n).simple?'<span class="soft">Simple</span>':`<button data-a="other" data-n="${esc(n)}" aria-label="Remplacer ${esc(n)}">Remplacer</button>`}</li>`}).join('')||'<li style="display:block">Aucun repas en réserve.</li>'}</ul>`;
 // Premier démarrage
 const dishes=()=>LIB.concat(COMBO).filter(w=>['Pizza margherita','Pâtes bolognaise','Riz + poulet','Omelette aux champignons','Saumon au four','Couscous au poulet','Soupe de légumes','Burger maison','Curry de poulet','Purée + steak'].includes(nm(w)));
 function hello(){
  const s=st.step||0;
- if(s===0)return `<main class="in hello"><h1>Qui mange à la maison ?</h1><p>Ajoutez chaque prénom, le vôtre d'abord.</p><form id="who"><label for="newn">Prénom<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form><div class="row chips">${st.fam.map(f=>`<button data-a="unhi" data-v="${f.id}" aria-label="Enlever ${esc(f.n)}">${esc(f.n)} ×</button>`).join('')}</div>${st.fam.length>1?`<p class="q">Qui est un enfant ?</p><div class="row chips">${st.fam.slice(1).map(f=>`<button data-a="hikid" data-v="${f.id}" aria-pressed="${!!f.kid}">${esc(f.n)}</button>`).join('')}</div>`:''}<div class="big"><button class="go" data-a="step" data-v="1" ${st.fam.length?'':'disabled'}>Continuer</button><button data-a="demo">Voir un exemple</button></div>${st.fam.length?lookCard():''}</main>`;
+ if(s===0)return `<main class="in hello"><h1>Qui mange à la maison ?</h1><p>Ajoutez chaque prénom, le vôtre d'abord.</p><form id="who"><label for="newn">Prénom<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form><div class="row chips">${st.fam.map(f=>`<button data-a="unhi" data-v="${f.id}" aria-label="Enlever ${esc(f.n)}">${esc(f.n)} ×</button>`).join('')}</div>${st.fam.length>1?`<p class="q">Qui est un enfant ?</p><div class="row chips">${st.fam.slice(1).map(f=>`<button data-a="hikid" data-v="${f.id}" aria-pressed="${!!f.kid}">${esc(f.n)}</button>`).join('')}</div>`:''}<div class="big"><button class="go" data-a="step" data-v="1" ${st.fam.length?'':'disabled'}>Continuer</button><button data-a="demo">Voir un exemple</button></div>${st.fam.length?lookCard():installCard()}</main>`;
  const f=st.fam.find(f=>!f.hi&&dishes().some(w=>!(K(nm(w)) in f.t))),w=f&&dishes().find(w=>!(K(nm(w)) in f.t));
  if(!f)return `<main class="in hello"><h1>C'est prêt</h1><p>Vos premiers repas sont choisis. Il reste à faire les courses.</p><div class="big"><button class="go" data-a="done">${IC.bag}Voir les courses</button></div></main>`;
  const i=dishes().filter(w=>K(nm(w)) in f.t).length;
@@ -800,6 +828,7 @@ function checkCode(){const v=$('#cv').value.trim(),p=st.fam.find(f=>f.id===gate.
  if(gate.sum){if(+v!==gate.a*gate.b)return no('Ce n\'est pas ça.');delete p.code;$('#aft').close();enter(p.id);return toast('Code retiré. Choisissez-en un autre dans Réglages.')}
  if(hash(v)!==p.code)return no('Mauvais code.');$('#aft').close();enter(p.id)}
 const D={
+ install(){ask?.prompt();ask=null;draw()},
  person(b){person(+b.v)},
  kid(b){const f=st.fam.find(x=>x.id===+b.v);f.kid=b.i==='1';if(f.kid){f.goal='';f.pub=false;delete f.code}save();if(f.kid&&f.id===st.me){D.shut();enter(adults()[0].id)}else draw();person(f.id)},
  off(b){const f=st.fam.find(x=>x.id===+b.v),o=f.off||[];const on=!o.includes(b.i);f.off=on?[...o,b.i]:o.filter(x=>x!==b.i);for(const x of slots())if(x.c.abs&&x.w+x.m===b.i)x.c.abs=on?[...new Set([...x.c.abs,f.id])]:x.c.abs.filter(i=>i!==f.id);sync();draw();person(f.id)},
@@ -908,6 +937,16 @@ $('#dish').oninput=form;
 const fresh=()=>{st=seed();{const o=slots();if(o[2])st.cal[o[2].k]={abs:[1,3]};if(o[3])st.cal[o[3].k]={out:1}}st.meals=fill([],slots().filter(x=>x.kind==='full').length);st.meals.slice(0,9).sort((a,b)=>ings(info(a)).length-ings(info(b)).length).slice(0,4).forEach(n=>ings(info(n)).forEach(i=>put(i,1)))};
 const zero=()=>({ready:0,step:0,cart:[],me:0,seq:9,days:7,cal:{},fam:[],wish:[],book:[],ing:{},stock:{},meals:[],hist:[]});
 $('#reset').onclick=()=>{const o=JSON.stringify(st);st={...zero(),look:st.look};draw();scrollTo(0,0);toast('Tout est remis à zéro',o)};
+// Gestes de fenêtre : toucher à côté ou tirer vers le bas ferme. La recette en cours d'écriture ne se ferme que par ses boutons
+let dy=null;for(const d of [$('#aft'),$('#dlg')]){
+ // s'ouvrir en haut, même si le premier bouton est tout en bas
+ d.tabIndex=-1;d.showModal=()=>{HTMLDialogElement.prototype.showModal.call(d);d.focus({preventScroll:true});d.scrollTop=0};
+ d.addEventListener('click',e=>{if(e.target!==d||!e.clientX&&!e.clientY)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)D.shut()});
+ d.addEventListener('touchstart',e=>{const t=e.touches[0];dy=d.scrollTop<=0&&t.clientY-d.getBoundingClientRect().top<90&&!e.target.closest('input,select')?t.clientY:null},{passive:true});
+ d.addEventListener('touchmove',e=>{if(dy===null)return;const m=e.touches[0].clientY-dy;if(m<-4&&!d.style.transform){dy=null;return}if(m>0&&e.cancelable)e.preventDefault();d.style.transform=m>6?`translateY(${m}px)`:''},{passive:false});
+ for(const n of ['touchend','touchcancel'])d.addEventListener(n,e=>{if(dy===null)return;const m=e.changedTouches[0].clientY-dy;dy=null;d.style.transform='';if(n==='touchend'&&m>90)D.shut()})}
+// Retour d'Android : depuis un onglet, on revient à Ce soir, puis on quitte
+document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#'+tab()){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(tab()!=='soir'){e.preventDefault();location.replace(a.hash)}});
 let sx=0;document.addEventListener('touchstart',e=>sx=e.target.closest('.stage')?e.touches[0].clientX:0,{passive:true});document.addEventListener('touchend',e=>{if(sx&&Math.abs(e.changedTouches[0].clientX-sx)>50&&!me()?.kid&&plan().o[0].kind!=='out')D.autre();sx=0});
 addEventListener('hashchange',()=>{Q.recettes=Q.gouts='';draw();scrollTo(0,0)});
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -916,5 +955,6 @@ const h=window.claude?.hot;
 h?.snapshot(()=>{read();return{pick,free,ed,open:$('#dlg').open,dish:$('#dish').value}});
 const start=d=>{draw();if(d?.open){({pick,free}=d);$('#dish').value=d.dish;form();$('#dlg').showModal()}if(d?.ed){ed=d.ed;edit()}};
 h?.ready?h.ready(start):start(h?.data);
+if(WEB)navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
