@@ -89,7 +89,7 @@ button,nav a,summary,select{touch-action:manipulation}button,nav a,header b,.sta
 button{transition:transform .12s}button:active:not(:disabled){transform:scale(.97)}
 .in{padding-inline:var(--pl) var(--pr)}header{padding-top:var(--st)}header b{white-space:nowrap}.strip,.kcat{margin-inline:calc(-1*var(--pl)) calc(-1*var(--pr));padding-inline:var(--pl) var(--pr);scroll-padding-inline:var(--pl);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}.strip::-webkit-scrollbar,.kcat::-webkit-scrollbar,.arts::-webkit-scrollbar{display:none}
 [data-look=verre] body::after{background:linear-gradient(#0A0B10,transparent) top/100% calc(var(--st) + 10px) no-repeat,linear-gradient(transparent,#0A0B10 75%) bottom/100% calc(var(--sb) + 66px) no-repeat}
-dialog:focus{outline:none}.side{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 16px;font-size:15px}.side .ic{width:17px;height:17px}.side i{display:flex;margin-left:4px;opacity:.75}dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - var(--st) - 24px);padding-inline:max(24px,var(--sl)) max(24px,var(--sr))}
+dialog:focus{outline:none}.qr{background:#fff;padding:16px;border-radius:18px;width:min(240px,70%);margin:16px auto}.qr svg{display:block;width:100%;height:auto}.code{font:700 30px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;margin-top:8px}.hello .row .ic{width:20px;height:20px}.side{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:8px 16px;font-size:15px}.side .ic{width:17px;height:17px}.side i{display:flex;margin-left:4px;opacity:.75}dialog{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - var(--st) - 24px);padding-inline:max(24px,var(--sl)) max(24px,var(--sr))}
 #aft::before,#dlg::before{content:'';position:sticky;top:-14px;z-index:2;display:block;width:42px;height:5px;margin:-12px auto 12px;border-radius:3px;background:var(--off)}
 @media(max-width:360px){header label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ring{max-width:210px}h1{font-size:30px}.big button{font-size:15px;gap:7px}nav a{font-size:11px}.faces{gap:6px 6px}.iq{grid-template-columns:1fr 92px 48px}dialog{padding-inline:18px}}
 @media(max-width:700px) and (max-height:700px){.ring{max-width:200px}}
@@ -107,7 +107,7 @@ dialog{width:min(620px,100vw);max-height:calc(100dvh - 10px)}.slots>*{min-height
 </style></head><body>
 <header><div class="in"><b>Ce soir on mange</b><label for="me"><span>Je suis</span> <select id="me"></select></label></div></header>
 <div id="app"></div>
-<footer class="in"><p>Version de test. Tout reste sur ce téléphone, rien n'est partagé.</p><button id="reset" style="margin-top:12px">Recommencer à zéro</button></footer>
+<footer class="in"><p>Tout reste sur ce téléphone, rien n'est partagé.</p><button id="reset" style="margin-top:12px">Recommencer à zéro</button></footer>
 <nav aria-label="Écrans"><div><a href="#soir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3"/></svg>Ce soir</a><a href="#courses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.500 12h-11zM9 8a3 3 0 0 1 6 0"/></svg>Courses</a><a href="#recettes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>Recettes</a><a href="#envies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z"/></svg>Envies</a><a href="#gouts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg>Goûts</a></div></nav>
 <dialog id="dlg" aria-labelledby="dt"><form id="add"><div id="pv"></div>
 <div class="row" id="mode"><button type="button" data-a="mode" data-v="0">Associer</button><button type="button" data-a="mode" data-v="1">Chercher un plat</button></div>
@@ -769,30 +769,30 @@ gouts(){
  <ul class="book tastes">${L.map(n=>{const v=f.t[K(n)];return `<li data-s="${esc(K(n))}" data-r="${v??''}"><b>${esc(n)}</b>${[2,1,-1].map(x=>`<button data-a="rate" data-n="${esc(n)}" data-v="${x}" aria-pressed="${v===x}" aria-label="${G3[x]} : ${esc(n)}">${x===2?IC.heart:x===1?IC.fine:IC.no}</button>`).join('')}</li>`}).join('')}</ul><p id="nofind" class="gap" hidden></p></main>`},
 reglages(){
  const f=me();
- return `<main class="in"><div class="top" style="margin-bottom:20px"><h1>Réglages</h1><button data-a="go" data-v="gouts">Retour aux goûts</button></div><div class="two"><div>${installCard()}<section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section></div>
+ return `<main class="in"><div class="top" style="margin-bottom:20px"><h1>Réglages</h1><button data-a="go" data-v="gouts">Retour aux goûts</button></div><div class="two"><div>${linkCard()}${installCard()}<section class="call"><h2>Vous, ${esc(f.n)}</h2><label class="fl" for="goal">Objectif<select id="goal">${Object.entries(GO).map(([i,g])=>`<option value="${i}" ${i===(f.goal||'')?'selected':''}>${g.n}</option>`).join('')}</select></label><label class="check" for="pub"><input type="checkbox" id="pub" ${f.pub?'checked':''}> Montrer mon objectif à la famille</label><p class="soft" style="margin-top:12px">Repères généraux pour adultes, pas un avis médical. En cas de maladie, de grossesse ou de trouble alimentaire, demandez à un professionnel de santé.</p></section></div>
  <section>${lookCard()}<h2 class="sp">La famille</h2>${st.fam.map(x=>`<div class="it"><span><b>${esc(x.n)}</b><span class="soft">${[x.kid?'Enfant':'Adulte',x.off?.length?'absences régulières':'',x.code?'code':'',x.pub&&x.goal?GO[x.goal].n.toLowerCase():''].filter(Boolean).join(' · ')}</span></span><button data-a="person" data-v="${x.id}" aria-label="Modifier ${esc(x.n)}">Modifier</button></div>`).join('')}<form id="who"><label for="newn">Ajouter quelqu'un<input id="newn" maxlength="24" autocomplete="off"></label><button>Ajouter</button></form></section></div></main>`}};
 const _ml=c=>`<ul class="wish ${c?'one':''} gap">${[...new Set(all())].sort((a,b)=>miss(a).length-miss(b).length).map(n=>{const m=miss(n);return `<li class="${m.length?'lock':''}">${P(n)}<div><h3>${esc(n)}</h3><p class="soft">${m.length?'Il manque : '+esc(list(m.map(i=>I(i).n.toLowerCase()))):'<b class="ok">Prêt à cuisiner</b> · '+esc(reason(n))}</p></div>${info(n).simple?'<span class="soft">Simple</span>':`<button data-a="other" data-n="${esc(n)}" aria-label="Remplacer ${esc(n)}">Remplacer</button>`}</li>`}).join('')||'<li style="display:block">Aucun repas en réserve.</li>'}</ul>`;
 // Premier démarrage
 const dishes=()=>LIB.concat(COMBO).filter(w=>['Pizza margherita','Pâtes bolognaise','Riz + poulet','Omelette aux champignons','Saumon au four','Couscous au poulet','Soupe de légumes','Burger maison','Curry de poulet','Purée + steak'].includes(nm(w)));
 function hello(){
  const s=st.step||0;
- if(s===0)return `<main class="in hello"><h1>Qui mange à la maison ?</h1><p>Ajoutez chaque prénom, le vôtre d'abord.</p><form id="who"><label for="newn">Prénom<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form><div class="row chips">${st.fam.map(f=>`<button data-a="unhi" data-v="${f.id}" aria-label="Enlever ${esc(f.n)}">${esc(f.n)} ×</button>`).join('')}</div>${st.fam.length>1?`<p class="q">Qui est un enfant ?</p><div class="row chips">${st.fam.slice(1).map(f=>`<button data-a="hikid" data-v="${f.id}" aria-pressed="${!!f.kid}">${esc(f.n)}</button>`).join('')}</div>`:''}<div class="big"><button class="go" data-a="step" data-v="1" ${st.fam.length?'':'disabled'}>Continuer</button><button data-a="demo">Voir un exemple</button></div>${st.fam.length?lookCard():installCard()}</main>`;
+ if(s===0)return `<main class="in hello"><h1>Qui mange à la maison ?</h1><p>Ajoutez chaque prénom, le vôtre d'abord.</p><form id="who"><label for="newn">Prénom<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form><div class="row chips">${st.fam.map(f=>`<button data-a="unhi" data-v="${f.id}" aria-label="Enlever ${esc(f.n)}">${esc(f.n)} ×</button>`).join('')}</div>${st.fam.length>1?`<p class="q">Qui est un enfant ?</p><div class="row chips">${st.fam.slice(1).map(f=>`<button data-a="hikid" data-v="${f.id}" aria-pressed="${!!f.kid}">${esc(f.n)}</button>`).join('')}</div>`:''}<div class="big"><button class="go" data-a="step" data-v="1" ${st.fam.length?'':'disabled'}>Continuer</button><button data-a="demo">Voir un exemple</button></div>${WEB&&!st.fam.length?'<div class="row" style="margin-top:14px"><button data-a="join">J\'ai un code de la famille</button></div>':''}${st.fam.length?lookCard():installCard()}</main>`;
  const f=st.fam.find(f=>!f.hi&&dishes().some(w=>!(K(nm(w)) in f.t))),w=f&&dishes().find(w=>!(K(nm(w)) in f.t));
  if(!f)return `<main class="in hello"><h1>C'est prêt</h1><p>Vos premiers repas sont choisis. Il reste à faire les courses.</p><div class="big"><button class="go" data-a="done">${IC.bag}Voir les courses</button></div></main>`;
  const i=dishes().filter(w=>K(nm(w)) in f.t).length;
  return `<main class="in hello"><section class="rating"><div class="in3"><div><p class="when">${esc(f.n)}, tu aimes ?</p><h1>${esc(nm(w))}</h1><div class="row rate">${[2,1,-1].map(v=>`<button data-a="hi" data-n="${esc(nm(w))}" data-v="${v}" data-i="${f.id}">${v===2?IC.heart:v===1?IC.fine:IC.no}${G3[v]}</button>`).join('')}</div><p class="soft" style="margin-top:14px">${i+1} sur 10. <button class="lite" data-a="hiskip" data-v="${f.id}">Passer</button></p></div>${plate(w)}</div></section></main>`;
 }
 const KID=new Set(['go','rec','wantrec','kwish','kcat','rate','gf','shut','color','look','mycolor','code','forgot','portion']),tab=()=>{const t=location.hash.slice(1);return V[t]&&!(me()?.kid&&(t==='courses'||t==='reglages'||t==='recettes'))?t:'soir'};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}queue()};
 function draw(){
- save();look();const t=tab(),o=document.activeElement,id=o?.id,d=o?.dataset?.a&&{...o.dataset};
+ late=0;save();look();const t=tab(),o=document.activeElement,id=o?.id,d=o?.dataset?.a&&{...o.dataset};
  $('#me').innerHTML=st.fam.map(f=>`<option value="${f.id}" ${f.id===st.me?'selected':''}>${esc(f.n)}</option>`).join('');
- $('#app').innerHTML=st.ready?V[t]():hello();document.body.classList.toggle('new',!st.ready);document.body.classList.toggle('kid',!!st.ready&&!!me()?.kid);document.body.classList.toggle('set',!!st.ready&&t==='reglages');if(st.ready)sift();pop=[];
+ $('#app').innerHTML=st.ready?me()?V[t]():whoami():hello();document.body.classList.toggle('new',!st.ready||!me());$('footer p').textContent=L?'Ce téléphone est relié à la famille.':'Tout reste sur ce téléphone, rien n\'est partagé.';$('#reset').textContent=L?'Quitter la famille':'Recommencer à zéro';document.body.classList.toggle('kid',!!st.ready&&!!me()?.kid);document.body.classList.toggle('set',!!st.ready&&t==='reglages');if(st.ready&&me())sift();pop=[];
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(t==='reglages'?'gouts':t)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const el=id?document.getElementById(id):d&&[...document.querySelectorAll('#app [data-a]')].find(b=>b.dataset.a===d.a&&b.dataset.n===d.n&&b.dataset.v===d.v);el?.focus({preventScroll:true});
 }
 let prev;
-function toast(m,undo){clearTimeout(timer);$('#toast span').textContent=m;$('#toast button').hidden=!undo;$('#tx').hidden=true;prev=undo;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,8000)}
+function toast(m,undo){clearTimeout(timer);$('#toast span').textContent=m;$('#toast button').hidden=!undo;$('#tx').hidden=true;prev=undo;undo0=L&&undo?pack(st):null;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,8000)}
 const change=(m,fn)=>{const old=JSON.stringify(st);const x=fn();draw();m=typeof x==='string'?x:m;if(m)toast(m,old)};
 // Acheter : dire quels repas viennent de se débloquer
 const got=i=>change('',()=>{const a=open();st.cart=[{i,b:st.stock[i]||0},...st.cart.filter(c=>c.i!==i)];put(i,Math.max(1,short(i)));const b=open().filter(n=>!a.includes(n));pop=b;return I(i).n+(b.length?` : ${b.length>1?b.length+' repas débloqués, ':'débloque '}${list(b)}`:' à la maison')});
@@ -955,7 +955,7 @@ function form(){
  $('#mix').innerHTML=G.map(([g,t])=>`<fieldset><legend>${t}</legend><div class="row">${Object.values(E).filter(e=>e.g===g).map(e=>`<button type="button" data-a="pick" data-k="${e.id}" aria-pressed="${pick[g]===e.id}">${e.n}</button>`).join('')}</div></fieldset>`).join('');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===free));$('#ok').disabled=!ok;
 }
-const sing=x=>K(x).replace(/s\b/g,''),ingId=t=>{const f=Object.values({...ING,...st.ing}).find(i=>sing(i.n)===sing(t));if(f)return f.id;const id='x'+(++st.seq);st.ing[id]={id,n:t[0].toUpperCase()+t.slice(1),r:'a'};return id};
+const sing=x=>K(x).replace(/s\b/g,''),ingId=t=>{const f=Object.values({...ING,...st.ing}).find(i=>sing(i.n)===sing(t));if(f)return f.id;let id='x_'+sing(t).replace(/[^a-z0-9]+/g,'_').slice(0,40);while(ING[id]||st.ing[id])id+='_';st.ing[id]={id,n:t[0].toUpperCase()+t.slice(1),r:'a'};return id};
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b&&D[b.dataset.a]&&!(st.ready&&me()?.kid&&!KID.has(b.dataset.a)))D[b.dataset.a](b.dataset)});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='me'){const p=st.fam.find(f=>f.id===+t.value);if(p.code&&p.id!==st.me){draw();askCode(p)}else enter(p.id)}
@@ -965,19 +965,20 @@ document.addEventListener('change',e=>{const t=e.target;
 });
 document.addEventListener('submit',e=>{e.preventDefault();const i=e.target.id;
  if(i==='plus'){const v=$('#any').value.trim();if(!v)return;if(bad(v))return toast('Pas de porc ni d\'alcool dans la famille');got(ingId(v));$('#any')?.focus()}
- else if(i==='who'){const n=$('#newn').value.trim();if(!n)return;const add=()=>{const id=++st.seq;st.fam.push({id,n,goal:'',pub:false,t:{}});if(!me())st.me=id};if(st.ready)change(n+' rejoint la famille',add);else{add();draw();$('#newn').focus()}}
+ else if(i==='who'){const n=$('#newn').value.trim();if(!n)return;const add=()=>{const id=Date.now()*1000+Math.floor(Math.random()*1000);st.fam.push({id,n,goal:'',pub:false,t:{}});if(!me())st.me=id};if(st.ready)change(n+' rejoint la famille',add);else{add();draw();$('#newn').focus()}}
  else if(i==='rform')saveRec();
+ else if(i==='jform')joinNow();
  else if(i==='cform')checkCode();
  else if(i==='add'){const n=$('#dish').value.trim(),k=picked(),hit=free&&found(n);if(free?!hit||bad(n):k.length<2)return;
   $('#dlg').close();change('',()=>{const x=nm(hit||{el:k});if(wishers(x).includes(st.me))return 'Déjà dans vos envies';const t2=wish(x);sync();return t2})}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ri'&&e.target.value.trim()){e.preventDefault();D.ingp()}});
 document.addEventListener('input',e=>{if(e.target.id==='find'){Q[tab()]=e.target.value;sift()}});
 $('#rec').addEventListener('cancel',e=>{e.preventDefault();D.edx()});
-$('#toast button').onclick=()=>{st=JSON.parse(prev);$('#toast').hidden=true;draw()};
+$('#toast button').onclick=()=>{const p=JSON.parse(prev);if(L&&undo0){/* annuler seulement ce geste, pas ce que les autres ont fait depuis */const c=pack(st);st=unpack(lay(c,delta(undo0,pack(p))),p)}else st=p;$('#toast').hidden=true;draw()};
 $('#dish').oninput=form;
 const fresh=()=>{st=seed();{const o=slots();if(o[2])st.cal[o[2].k]={abs:[1,3]};if(o[3])st.cal[o[3].k]={out:1}}st.meals=fill([],slots().filter(x=>x.kind==='full').length);st.meals.slice(0,9).sort((a,b)=>ings(info(a)).length-ings(info(b)).length).slice(0,4).forEach(n=>ings(info(n)).forEach(i=>put(i,1)))};
 const zero=()=>({ready:0,side:{},step:0,cart:[],me:0,seq:9,days:7,cal:{},fam:[],wish:[],book:[],ing:{},stock:{},meals:[],hist:[]});
-$('#reset').onclick=()=>{const o=JSON.stringify(st);st={...zero(),look:st.look};draw();scrollTo(0,0);toast('Tout est remis à zéro',o)};
+$('#reset').onclick=()=>{if(L)return D.phones();const o=JSON.stringify(st);st={...zero(),look:st.look};draw();scrollTo(0,0);toast('Tout est remis à zéro',o)};
 // Gestes de fenêtre : toucher à côté ou tirer vers le bas ferme. La recette en cours d'écriture ne se ferme que par ses boutons
 let dy=null;for(const d of [$('#aft'),$('#dlg')]){
  // s'ouvrir en haut, même si le premier bouton est tout en bas
@@ -988,14 +989,130 @@ let dy=null;for(const d of [$('#aft'),$('#dlg')]){
  for(const n of ['touchend','touchcancel'])d.addEventListener(n,e=>{if(dy===null)return;const m=e.changedTouches[0].clientY-dy;dy=null;d.style.transform='';if(n==='touchend'&&m>90)D.shut()})}
 // Retour d'Android : depuis un onglet, on revient à Ce soir, puis on quitte
 document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#'+tab()){e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else if(tab()!=='soir'){e.preventDefault();location.replace(a.hash)}});
+// ——— Téléphones reliés ———
+// L'état est découpé en petites clés : chaque téléphone n'envoie que ce qu'il a changé, le serveur renvoie ce que les autres ont changé
+const LK='menu-simple-lien',SP='\n';let L=null,busy=false,again=false,net='ok',late=0,qt,rt,ws,wt,tries=0,undo0=null,tapAt=0;
+try{L=WEB&&JSON.parse(localStorage.getItem(LK))||null}catch(e){}
+const keep=()=>{try{L?localStorage.setItem(LK,JSON.stringify(L)):localStorage.removeItem(LK)}catch(e){}};
+const tidy=v=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,tidy(v[k])])):Array.isArray(v)?v.map(tidy):v;
+function pack(s){
+ const o={},p=(v,...k)=>{if(v!==undefined)o[k.join(SP)]=JSON.stringify(tidy(v))},ord=(n,l)=>p([...new Set(l)],'o',n);
+ p(s.days||7,'n');
+ for(const {t,...f} of s.fam){p(f,'f',f.id);for(const k in t)p(t[k],'t',f.id,k)}ord('f',s.fam.map(f=>f.id));
+ for(const {who,...w} of s.wish){const k=K(w.n);p(w,'w',k);who.forEach(i=>p(1,'v',k,i))}ord('w',s.wish.map(w=>K(w.n)));
+ for(const c in s.cal)for(const k in s.cal[c]){const v=s.cal[c][k];if(k==='abs'&&v){p(1,'c',c,k);v.forEach(i=>p(1,'a',c,i))}else p(v,'c',c,k)}
+ s.book.forEach(w=>p(w,'b',K(nm(w))));ord('b',s.book.map(w=>K(nm(w))));
+ for(const k of s.hide||[])p(1,'x',k);
+ for(const k in s.ing)p(s.ing[k],'i',k);
+ for(const k in s.stock)p(s.stock[k],'s',k);
+ for(const k in s.side||{})p(s.side[k],'d',k);
+ s.cart.forEach(c=>p(c,'k',c.i));ord('k',s.cart.map(c=>c.i));
+ s.meals.forEach(n=>p(n,'m',K(n)));ord('m',s.meals.map(K));
+ s.hist.forEach(h=>p(h,'h',h.d,K(h.n)));ord('h',s.hist.map(h=>h.d+SP+K(h.n)));
+ return o;
+}
+// Ce qui arrive du réseau est revérifié avant d'entrer dans l'appli
+const IDK=/^[a-z]\w{0,60}$/i,DAYK=/^\d{4}-\d{1,2}-\d{1,2}-(midi|soir)$/,str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=v=>Number.isSafeInteger(+v)&&+v>0?+v:0;
+function unpack(o,mine){
+ const g=Object.create(null);for(const k in o){const a=k.split(SP);let v;try{v=JSON.parse(o[k])}catch(e){continue}(g[a[0]]??=[]).push([a.slice(1),v])}
+ const all=k=>g[k]||[],rank=n=>{const l=all('o').find(x=>x[0][0]===n)?.[1];return new Map((Array.isArray(l)?l:[]).map((x,i)=>[String(x),i]))},by=(n,l,f)=>{const r=rank(n),at=x=>r.get(String(f(x)))??1e9;return l.sort((a,b)=>at(a)-at(b)||(String(f(a))<String(f(b))?-1:1))};
+ const s={...zero(),ready:1,me:mine.me||0,seq:mine.seq||9,look:mine.look};
+ s.days=Math.min(14,Math.max(1,num(all('n')[0]?.[1])||7));
+ s.fam=by('f',all('f').filter(([a,v])=>num(a[0])&&v&&str(v.n,24)).map(([a,v])=>{const f={...v,id:num(a[0]),n:str(v.n,24),t:{}};if(!GO[f.goal||''])f.goal='';if(f.code!==undefined)f.code=typeof f.code==='number'?f.code:str(f.code,80);if(f.off!==undefined)f.off=(Array.isArray(f.off)?f.off:[]).map(x=>str(x,8));return f}),f=>f.id);
+ const F=new Map(s.fam.map(f=>[f.id,f])),W=new Map();
+ for(const[a,v]of all('t'))if([2,1,-1].includes(v)&&F.has(+a[0]))F.get(+a[0]).t[a[1]]=v;
+ for(const[a,v]of all('w'))if(v&&str(v.n,80))W.set(a[0],{...v,n:str(v.n,80),who:[]});
+ for(const f of s.fam)for(const[a]of all('v'))if(+a[1]===f.id)W.get(a[0])?.who.push(f.id);
+ s.wish=by('w',[...W.values()].filter(w=>w.who.length||w.ok),w=>K(w.n));
+ for(const[a,v]of all('c'))if(DAYK.test(a[0]))(s.cal[a[0]]??={})[str(a[1],12)]=a[1]==='abs'?[]:typeof v==='string'?str(v,80):v;
+ for(const f of s.fam)for(const[a]of all('a'))if(+a[1]===f.id)s.cal[a[0]]?.abs?.push(f.id);
+ for(const[a,v]of all('i'))if(IDK.test(a[0])&&v&&str(v.n,60))s.ing[a[0]]={...v,id:a[0],n:str(v.n,60)};
+ s.book=by('b',all('b').map(x=>x[1]).filter(w=>w&&str(w.txt,80)&&Array.isArray(w.ing)).map(w=>({...w,txt:str(w.txt,80),t:'vpg'.includes(w.t)&&w.t?w.t:'g',ing:w.ing.filter(i=>IDK.test(i)),...(w.steps!==undefined?{steps:str(w.steps,8000)}:{}),...(w.art?.el?{art:{el:w.art.el.filter(k=>E[k])}}:{})})),w=>K(nm(w)));
+ const h=all('x').map(x=>x[0][0]).sort();if(h.length)s.hide=h;
+ for(const[a,v]of all('s'))if(IDK.test(a[0])&&v>0)s.stock[a[0]]=+v;
+ for(const[a,v]of all('d'))if(SIDE[v])s.side[a[0]]=v;
+ s.cart=by('k',all('k').filter(([a])=>IDK.test(a[0])).map(([a,v])=>({i:a[0],b:+v?.b||0})),c=>c.i);
+ s.meals=by('m',all('m').map(x=>str(x[1],80)).filter(Boolean),K);
+ const r=rank('h');s.hist=all('h').map(x=>x[1]).filter(h=>h&&str(h.n,80)&&!isNaN(new Date(h.d))).map(h=>({...h,n:str(h.n,80),d:str(h.d,40)})).sort((a,b)=>new Date(b.d)-new Date(a.d)||(r.get(a.d+SP+K(a.n))??-1)-(r.get(b.d+SP+K(b.n))??-1)).slice(0,60);
+ return s;
+}
+// Une version plus récente peut ajouter d'autres sortes de clés : on les laisse tranquilles
+const known=d=>d.filter(([k])=>/^[nfotwvcabxisdkmh](\n|$)/.test(k));
+const delta=(a,b)=>{const d=[];for(const k in b)if(a[k]!==b[k])d.push([k,b[k]]);for(const k in a)if(!(k in b))d.push([k,null]);return d},lay=(o,d)=>{for(const[k,v]of d)if(v===null)delete o[k];else o[k]=v;return o};
+async function api(p,b={}){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),12e3);let r,j;
+ try{r=await fetch('api/'+p,{method:'POST',headers:{'content-type':'application/json',...(L?{authorization:`Bearer ${L.f}.${L.t}`}:{})},body:JSON.stringify(b),signal:c.signal});j=await r.json()}catch(e){throw{code:'net'}}finally{clearTimeout(t)}
+ if(!r.ok||j.error)throw{code:j.error||'server'};return j;
+}
+const SAY={net:'Pas de réseau. Réessayez dans un instant.',code:'Ce code ne marche pas ou a expiré. Demandez-en un nouveau.',slow:'Trop d\'essais. Patientez un peu avant de recommencer.',full:'Vingt téléphones sont déjà reliés. Retirez-en un d\'abord.',closed:'Le nombre maximum de familles est atteint.',gone:'Ce téléphone n\'est plus relié.'},say2=e=>SAY[e?.code]||'Le service ne répond pas. Réessayez plus tard.';
+const phone=()=>(/iPad/.test(navigator.userAgent)||IOS&&!/iPhone/.test(navigator.userAgent)?'iPad':IOS?'iPhone':ANDROID?(/Mobile/.test(navigator.userAgent)?'Téléphone':'Tablette')+' Android':'Ordinateur')+(me()?' de '+me().n:'');
+// Ne pas redessiner sous le doigt, pendant une saisie ou derrière une fenêtre ouverte
+const held=()=>document.querySelector('dialog[open]')||document.activeElement?.matches('#app input,#app select,header select')||Date.now()-tapAt<400;
+function redraw(){if(!held())return draw();late=1;clearTimeout(rt);rt=setTimeout(()=>late&&redraw(),500)}
+addEventListener('pointerdown',()=>tapAt=Date.now(),{capture:true,passive:true});
+const queue=()=>{if(L){clearTimeout(qt);qt=setTimeout(()=>pump(),300)}};
+function forget(msg){L=null;keep();hush();const l=st.look;st={...zero(),look:l};document.querySelectorAll('dialog').forEach(d=>d.close());location.hash='soir';draw();if(msg)toast(msg)}
+async function pump(pull){
+ if(!L)return;if(busy){again=again||pull||1;return}
+ const l=L,sent=pack(st),ops=delta(l.base,sent);if(!ops.length&&!pull)return;
+ busy=true;const was=net;
+ try{
+  const r=await api('sync',{since:l.rev,ops,name:phone()});if(L!==l)return;
+  const now=pack(st),mine=delta(sent,now),base=r.full?{}:lay({...l.base},ops);lay(base,known(r.changes));l.base=base;l.rev=r.rev;net='ok';tries=0;keep();
+  const m=lay({...base},mine);
+  if(delta(now,m).length){const clash=ops.length||mine.length;st=unpack(m,st);if(clash&&me())sync();save();redraw()}
+  if(delta(l.base,pack(st)).length&&again!==true)again=again||1;
+ }catch(e){if(L===l){if(e?.code==='gone'){busy=again=false;return forget('Ce téléphone n\'est plus relié à la famille.')}if(!e?.code)console.error(e);net=e?.code||'bug';clearTimeout(wt);wt=setTimeout(()=>pump(true),Math.min(60e3,4e3*2**tries++))}}
+ finally{busy=false}
+ if(was!==net&&tab()==='reglages')redraw();
+ if(again&&net==='ok'){const p=again===true;again=false;setTimeout(()=>pump(p),150)}else again=false;
+}
+// Sonnette : le serveur prévient qu'il y a du nouveau
+function hush(){const w=ws;ws=null;w?.close()}
+function ring2(){
+ if(!L||document.hidden||ws)return;let w;try{w=new WebSocket(location.origin.replace(/^http/,'ws')+'/api/live',['csom',L.f+'.'+L.t])}catch(e){return}ws=w;
+ w.onmessage=e=>{if(L&&+e.data>L.rev)pump(true)};w.onclose=e=>{if(ws!==w)return;ws=null;if(e.code===4001)pump(true);else setTimeout(ring2,15e3)};
+}
+const wake=()=>{if(document.hidden)return hush();if(L){tries=0;pump(true);ring2()}};
+document.addEventListener('visibilitychange',wake);addEventListener('online',wake);setInterval(()=>{if(L&&!document.hidden)pump(true)},60e3);
+
+// Écrans
+const whoami=()=>`<main class="in hello"><h1>Qui êtes-vous ?</h1><p>Choisissez votre prénom sur ce téléphone.</p><div class="row chips gap">${st.fam.map(f=>`<button data-a="iam" data-v="${f.id}">${esc(f.n)}</button>`).join('')}</div><form id="who" style="margin-top:26px"><label for="newn">Votre prénom n'y est pas ?<input id="newn" maxlength="24" autocomplete="off"></label><button>${IC.plus}Ajouter</button></form></main>`;
+const linkCard=()=>!WEB?'':`<section class="call"><h2>${L?'Téléphones reliés':'Relier les téléphones'}</h2>${L?`<p class="gap">${net==='ok'?'Tout est à jour.':net==='net'?'Pas de réseau : vos changements partiront dès son retour.':'Le service ne répond pas. Vos changements sont gardés sur ce téléphone.'}</p><div class="row gap"><button class="go" data-a="invite">${IC.plus}Ajouter un téléphone</button><button data-a="phones">Gérer</button></div>`:`<p class="gap">Menus, courses, envies et goûts deviennent communs à toute la famille.</p><div class="row gap"><button class="go" data-a="link">Relier un autre téléphone</button><button data-a="join">J'ai un code</button></div><p class="soft gap">Les données de la famille seront alors enregistrées en ligne, dans l'espace Cloudflare de la famille.</p>`}</section>`;
+const box=h=>{$('#aft').innerHTML=h;if(!$('#aft').open)$('#aft').showModal()},shutRow='<button type="button" data-a="shut">Fermer</button>';
+const pretty=c=>c.slice(0,4)+'-'+c.slice(4);
+let qrLib;const loadQr=()=>qrLib??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='qr.js';s.onload=ok;s.onerror=()=>{qrLib=null;no({code:'net'})};document.head.append(s)});
+Object.assign(D,{
+ async link(){box('<h2>Un instant...</h2><p class="gap">On prépare l\'espace de la famille.</p>');try{const r=await api('new',{name:phone()});L={f:r.f,t:r.t,rev:0,base:{}};keep();await pump(true);ring2();draw();await D.invite()}catch(e){box(`<h2>Pas encore relié</h2><p class="gap">${say2(e)}</p><div class="row">${shutRow}</div>`)}},
+ async invite(){box('<h2>Un instant...</h2>');try{await pump();const[r]=await Promise.all([api('invite'),loadQr()]),u=location.origin+location.pathname+'#join-'+r.code,q=qrcode(0,'M');q.addData(u);q.make();
+  box(`<h2>Ajouter un téléphone</h2><p class="gap">Sur l'autre téléphone, scannez ce dessin avec l'appareil photo.</p><div class="qr" role="img" aria-label="Code à scanner">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}</div><p class="soft">Ou, dans l'appli, touchez « J'ai un code » :</p><p class="code">${pretty(r.code)}</p><p class="soft gap">Valable une heure, pour plusieurs téléphones. Ne le donnez qu'à la famille : il ouvre toutes vos données.</p><div class="row"><button class="go" data-a="shut">Terminé</button><button data-a="invite">Nouveau code</button></div>`)}catch(e){box(`<h2>Code indisponible</h2><p class="gap">${say2(e)}</p><div class="row">${shutRow}</div>`)}},
+ join(b={}){const ios=b.n&&IOS&&!installed();box(`<form id="jform"><h2>Rejoindre la famille</h2>${ios?`<p class="gap"><b>Sur iPhone et iPad, installez d'abord l'appli :</b> touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez-la depuis son icône, touchez « J'ai un code » et tapez :</p><p class="code">${esc(pretty(b.n))}</p><p class="soft gap">Si vous rejoignez ici, ce sera seulement dans Safari.</p>`:'<p class="gap">Le code s\'affiche sur un téléphone déjà relié : Goûts, Réglages, « Ajouter un téléphone ».</p>'}<label class="fl" for="jc">Code<input id="jc" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-2345" value="${b.n?esc(pretty(b.n)):''}" style="margin-top:6px"></label>${st.fam.length?'<p class="warn gap">Ce que contient ce téléphone sera remplacé par les données de la famille.</p>':''}<p class="warn gap" id="jerr" role="alert"></p><div class="row"><button class="${ios?'':'go'}">${ios?'Rejoindre ici quand même':'Rejoindre'}</button><button type="button" data-a="shut">Annuler</button></div></form>`)},
+ iam(b){const p=st.fam.find(f=>f.id===+b.v);if(!p)return draw();if(p.code)return askCode(p);enter(p.id);pump(true)},
+ async phones(){box('<h2>Téléphones reliés</h2><p class="gap">Un instant...</p>');try{const{devices:l}=await api('devices');box(`<h2>Téléphones reliés</h2>${l.map(d=>`<div class="it"><span><b>${esc(d.name)}</b><span class="soft">${d.me?'Ce téléphone':'Vu le '+new Date(d.seen).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span></span>${d.me?'':`<button data-a="unphone" data-n="${esc(d.name)}" data-v="${esc(d.id)}" aria-label="Retirer ${esc(d.name)}">Retirer</button>`}</div>`).join('')}<div class="row">${shutRow}<button data-a="leave" data-v="${l.length}">Quitter la famille</button></div>`)}catch(e){if(e?.code==='gone')return pump(true);box(`<h2>Téléphones reliés</h2><p class="gap">${say2(e)}</p><div class="row">${shutRow}</div>`)}},
+ unphone(b){box(`<h2>Retirer ${esc(b.n)} ?</h2><p class="gap">Il ne verra plus les données de la famille et son appli repartira de zéro. Les autres téléphones gardent tout.</p><div class="row"><button class="go" data-a="unphone2" data-v="${esc(b.v)}">Retirer</button><button data-a="phones">Annuler</button></div>`)},
+ async unphone2(b){try{await api('remove',{id:b.v});D.phones()}catch(e){box(`<h2>Pas encore retiré</h2><p class="gap">${say2(e)}</p><div class="row">${shutRow}</div>`)}},
+ leave(b){box(`<h2>Quitter la famille ?</h2><p class="gap">${b.v==='1'?'C\'est le dernier téléphone relié : <b>toutes les données de la famille seront effacées</b>, ici et en ligne.':'Ce téléphone repartira de zéro. Les autres gardent tout.'}</p><div class="row"><button data-a="shut">Annuler</button><button class="no" data-a="leave2">${b.v==='1'?'Tout effacer':'Quitter'}</button></div>`)},
+ async leave2(){try{await pump();await api('remove');forget('Ce téléphone a quitté la famille.')}catch(e){if(e?.code==='gone')return forget();box(`<h2>Pas encore fait</h2><p class="gap">${say2(e)}</p><div class="row">${shutRow}</div>`)}}
+});
+async function joinNow(){
+ const c=$('#jc').value.toUpperCase().replace(/[^0-9A-Z]/g,''),no=t=>{const e=$('#jerr');if(e)e.textContent=t};if(c.length!==8)return no('Le code a huit lettres ou chiffres.');if(busy)return;
+ if(L)return no('Ce téléphone est déjà relié. Quittez d\'abord sa famille.');
+ busy=true;no('');const b=$('#jform button');b.disabled=true;
+ try{const r=await api('join',{code:c,name:phone()}),l={f:r.f,t:r.t,rev:0,base:{}};L=l;try{const s=await api('sync',{since:0,ops:[]});l.base=lay({},known(s.changes));l.rev=s.rev;st=unpack(l.base,{look:st.look})}catch(e){L=null;throw e}keep();net='ok';$('#aft').close();location.hash='soir';draw();scrollTo(0,0);ring2()
+ }catch(e){if(!e?.code)console.error(e);no(say2(e))}finally{busy=false;if(b.isConnected)b.disabled=false}
+}
 let sx=0;document.addEventListener('touchstart',e=>sx=e.target.closest('.stage')?e.touches[0].clientX:0,{passive:true});document.addEventListener('touchend',e=>{if(sx&&Math.abs(e.changedTouches[0].clientX-sx)>50&&!me()?.kid&&plan().o[0].kind!=='out')D.autre();sx=0});
 addEventListener('hashchange',()=>{Q.recettes=Q.gouts='';draw();scrollTo(0,0)});
 try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!st?.fam)st=zero();else if(st.ready===undefined)st.ready=1;st.cart??=[];st.side??={};st.cal??={};st.days??=7;{const t=new Date();t.setHours(0,0,0,0);for(const k in st.cal){const[y,m,d]=k.split('-').map(Number);if(new Date(y,m-1,d)<t)delete st.cal[k]}}if(st.ready)sync();
+if(!st?.fam)st=zero();else if(st.ready===undefined)st.ready=1;st.cart??=[];st.side??={};st.cal??={};st.days??=7;{const t=new Date();t.setHours(0,0,0,0);for(const k in st.cal){const[y,m,d]=k.split('-').map(Number);if(new Date(y,m-1,d)<t)delete st.cal[k]}}if(st.ready&&!L)sync();
 const h=window.claude?.hot;
 h?.snapshot(()=>{read();return{pick,free,ed,open:$('#dlg').open,dish:$('#dish').value}});
 const start=d=>{draw();if(d?.open){({pick,free}=d);$('#dish').value=d.dish;form();$('#dlg').showModal()}if(d?.ed){ed=d.ed;edit()}};
 h?.ready?h.ready(start):start(h?.data);
 if(WEB)navigator.storage?.persist?.().catch(()=>{});
+// Relié : on prend d'abord les nouvelles de la famille, puis on complète les repas
+if(L){Promise.race([pump(true),new Promise(r=>setTimeout(r,2500))]).then(()=>{if(L&&me()){sync();redraw()}});ring2()}
+{const j=/^#join-([0-9A-Z]{8})$/i.exec(location.hash);if(j&&WEB){history.replaceState(null,'',location.pathname+'#soir');if(!L)D.join({n:j[1].toUpperCase()});else toast('Ce téléphone est déjà relié à une famille.')}}
+addEventListener('hashchange',()=>{const j=/^#join-([0-9A-Z]{8})$/i.exec(location.hash);if(j&&WEB&&!L){history.replaceState(null,'',location.pathname+'#soir');draw();D.join({n:j[1].toUpperCase()})}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>

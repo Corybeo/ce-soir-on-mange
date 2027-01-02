@@ -1,9 +1,17 @@
 {
-  // Hébergement Cloudflare : fichiers statiques, sans étape de construction
+  // Hébergement Cloudflare : l'appli (fichiers statiques) et server/, qui relie les téléphones
   "name": "csom",
+  "main": "server/index.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "FAMILY", "class_name": "Family" },
+      { "name": "DIRECTORY", "class_name": "Directory" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Family", "Directory"] }]
 }
